@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHIFT by Damco: OutSystems to Pro Code Modernization</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    :root {
+      --maroon: #94122C;
+      --orange: #FF9408;
+      --navy: #1A3A5C;
+      --beige: #FBEEDB;
+      --white: #FFFFFF;
+      --gray-100: #F7F7F7;
+      --gray-200: #E5E5E5;
+      --gray-600: #5A5A6A;
+      --gray-800: #2A2A3A;
+      --text: #1A1A2E;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; color: var(--text); background: var(--white); }
+
+    /* === NAVIGATION === */
+    #navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--maroon); padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+    .nav-brand { color: var(--white); font-weight: 800; font-size: 18px; letter-spacing: 0.5px; text-decoration: none; }
+    .nav-brand span { color: var(--orange); }
+    .nav-links { display: flex; gap: 4px; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 12px; font-weight: 500; padding: 4px 9px;
+      border-radius: 4px; transition: all 0.2s; white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.15); }
+
+    /* === LAYOUT === */
+    section { padding: 80px 40px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .bg-white { background: var(--white); }
+    .bg-beige { background: var(--beige); }
+    .bg-navy { background: var(--navy); }
+
+    /* === TYPOGRAPHY === */
+    .section-label {
+      font-size: 11px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 8px;
+    }
+    h2.section-title { font-size: 34px; font-weight: 800; color: var(--maroon); margin-bottom: 14px; line-height: 1.2; }
+    .section-intro { font-size: 17px; color: var(--gray-600); max-width: 720px; margin-bottom: 44px; line-height: 1.75; }
+    .bg-navy h2.section-title { color: var(--white); }
+    .bg-navy .section-label { color: var(--orange); }
+    .bg-navy .section-intro { color: rgba(255,255,255,0.75); }
+
+    /* === HERO === */
+    #hero { background: var(--maroon); color: var(--white); padding: 110px 40px; text-align: center; }
+    .hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
+    .hero-title { font-size: 68px; font-weight: 800; line-height: 1; margin-bottom: 8px; letter-spacing: -2px; }
+    .hero-title span { color: var(--orange); }
+    .hero-subtitle { font-size: 20px; font-weight: 400; color: rgba(255,255,255,0.65); margin-bottom: 20px; letter-spacing: 1px; }
+    .hero-tagline { font-size: 26px; font-weight: 300; color: rgba(255,255,255,0.9); font-style: italic; margin-bottom: 32px; }
+    .hero-desc { font-size: 17px; color: rgba(255,255,255,0.7); max-width: 660px; margin: 0 auto 44px; line-height: 1.75; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--orange); color: #fff; padding: 13px 26px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-outline { background: transparent; color: #fff; padding: 13px 26px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; border: 2px solid rgba(255,255,255,0.4); transition: border-color 0.2s; }
+    .btn-outline:hover { border-color: #fff; }
+    .hero-meta { margin-top: 44px; font-size: 12px; color: rgba(255,255,255,0.4); }
+
+    /* === STAT BOXES === */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 48px; }
+    .stat-box { background: var(--white); border: 1px solid var(--gray-200); border-radius: 10px; padding: 28px 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .stat-number { font-size: 34px; font-weight: 800; color: var(--maroon); display: block; margin-bottom: 8px; }
+    .stat-label { font-size: 13px; color: var(--gray-600); line-height: 1.45; }
+
+    /* === TABLES === */
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    th { background: var(--maroon); color: #fff; padding: 11px 14px; text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--gray-200); vertical-align: top; line-height: 1.5; }
+    tr:nth-child(even) td { background: var(--beige); }
+    tr:nth-child(odd) td { background: var(--white); }
+    .bg-beige table tr:nth-child(odd) td { background: rgba(255,255,255,0.6); }
+    .bg-beige table tr:nth-child(even) td { background: rgba(251,238,219,0.4); }
+
+    /* === CALLOUT === */
+    .callout { border-left: 4px solid var(--maroon); background: rgba(251,238,219,0.6); padding: 18px 22px; border-radius: 0 6px 6px 0; margin: 28px 0; }
+    .callout-orange { border-left-color: var(--orange); }
+    .callout-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--maroon); margin-bottom: 6px; }
+    .callout p { font-size: 15px; line-height: 1.7; color: var(--gray-800); }
+    .callout em { font-style: italic; font-weight: 600; }
+
+    /* === TWO-STAGE ARCHITECTURE === */
+    .two-stage { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 0; align-items: center; margin: 36px 0; }
+    .stage-box { border-radius: 10px; padding: 32px 28px; }
+    .stage-1 { background: var(--maroon); }
+    .stage-2 { background: var(--navy); }
+    .stage-box .stage-tag { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 6px; }
+    .stage-box h3 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+    .stage-box p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.65; margin-bottom: 10px; }
+    .stage-output { background: rgba(255,255,255,0.12); border-radius: 6px; padding: 12px 16px; margin-top: 16px; }
+    .stage-output .out-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+    .stage-output .out-value { font-size: 15px; font-weight: 700; color: var(--orange); }
+    .stage-arrow-col { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .arrow-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .arrow-line { width: 2px; height: 50px; background: var(--orange); position: relative; }
+    .arrow-line::after { content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); border: 6px solid transparent; border-top: 10px solid var(--orange); }
+    .arrow-caption { font-size: 10px; font-weight: 700; color: var(--orange); text-align: center; line-height: 1.4; letter-spacing: 0.5px; margin-top: 12px; }
+
+    /* === PHASE CARDS === */
+    .phase-flow { display: flex; align-items: flex-start; gap: 0; margin: 36px 0; }
+    .phase-item-flow { flex: 1; position: relative; }
+    .phase-item-flow:not(:last-child)::after { content: ''; position: absolute; top: 28px; right: -1px; width: 2px; height: 2px; background: none; border-top: 2px solid var(--gray-200); width: calc(100% - 60px); left: 60px; }
+    .phase-pill { text-align: center; margin-bottom: 12px; }
+    .phase-circle { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; color: #fff; text-transform: uppercase; }
+    .p1 { background: var(--maroon); }
+    .p2 { background: #7a1025; }
+    .p3 { background: #5c2a4a; }
+    .p4 { background: #3d3460; }
+    .p5 { background: var(--navy); }
+    .phase-card-simple { background: var(--white); border: 1px solid var(--gray-200); border-radius: 8px; padding: 16px 14px; margin: 0 4px; }
+    .phase-card-simple h4 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--maroon); margin-bottom: 4px; }
+    .phase-card-simple .dur { font-size: 11px; color: var(--gray-600); margin-bottom: 8px; font-weight: 500; }
+    .phase-card-simple p { font-size: 12px; color: var(--gray-600); line-height: 1.5; }
+    .phase-card-simple .out { font-size: 11px; font-weight: 600; color: var(--navy); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--gray-200); }
+    .phase-gate { background: var(--orange); color: #fff; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 7px; border-radius: 10px; display: inline-block; margin-top: 6px; }
+
+    /* === AGENT PIPELINE === */
+    .pipeline {
+      display: flex; align-items: stretch; margin: 36px 0;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--gray-200); box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .pl-stage { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .pl-header { padding: 14px 16px 12px; }
+    .pl-badge {
+      font-size: 9px; font-weight: 800; letter-spacing: 2.5px;
+      text-transform: uppercase; margin-bottom: 3px;
+    }
+    .pl-title { font-size: 15px; font-weight: 800; line-height: 1.2; }
+    .pl-body { padding: 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .pl-card {
+      background: #fff; border: 1px solid var(--gray-200);
+      border-radius: 6px; padding: 9px 11px;
+    }
+    .pl-card strong { display: block; font-size: 12px; font-weight: 700; color: var(--gray-800); margin-bottom: 2px; }
+    .pl-card span { font-size: 11px; color: var(--gray-600); line-height: 1.45; }
+    .pl-note { font-size: 11px; line-height: 1.55; margin-top: 4px; padding: 8px 4px 4px; }
+    /* Stage: Source */
+    .pl-src .pl-header { background: var(--maroon); border-bottom: 1px solid rgba(255,255,255,0.15); }
+    .pl-src .pl-badge { color: rgba(255,255,255,0.55); }
+    .pl-src .pl-title { color: #fff; }
+    .pl-src .pl-body { background: var(--maroon); }
+    .pl-src .pl-card { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); }
+    .pl-src .pl-card strong { color: #fff; }
+    .pl-src .pl-card span { color: rgba(255,255,255,0.7); }
+    .pl-src .pl-note { color: rgba(255,255,255,0.6); border-top: 1px solid rgba(255,255,255,0.15); }
+    /* Stage: Agents */
+    .pl-agt .pl-header { background: rgba(148,18,44,0.07); border-bottom: 1px solid rgba(148,18,44,0.12); }
+    .pl-agt .pl-badge { color: var(--maroon); opacity: 0.7; }
+    .pl-agt .pl-title { color: var(--maroon); }
+    .pl-agt .pl-body { background: rgba(148,18,44,0.03); }
+    .pl-agt .pl-card { border-left: 3px solid var(--maroon); }
+    .pl-agt .pl-card strong { color: var(--maroon); }
+    /* Stage: Knowledge */
+    .pl-kn .pl-header { background: rgba(26,90,26,0.08); border-bottom: 1px solid rgba(26,90,26,0.15); }
+    .pl-kn .pl-badge { color: #1a5c1a; opacity: 0.75; }
+    .pl-kn .pl-title { color: #1a6c1a; }
+    .pl-kn .pl-body { background: rgba(26,90,26,0.03); }
+    .pl-kn .pl-card { border-left: 3px solid #2a8a2a; }
+    .pl-kn .pl-card strong { color: #1a5c1a; }
+    .pl-kn-badge {
+      display: inline-block; background: #1a6c1a; color: #fff;
+      font-size: 9px; font-weight: 800; letter-spacing: 1.5px;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin: 4px 12px 0;
+    }
+    /* Stage: Code Gen */
+    .pl-cg .pl-header { background: rgba(26,58,92,0.08); border-bottom: 1px solid rgba(26,58,92,0.15); }
+    .pl-cg .pl-badge { color: var(--navy); opacity: 0.7; }
+    .pl-cg .pl-title { color: var(--navy); }
+    .pl-cg .pl-body { background: rgba(26,58,92,0.03); }
+    .pl-cg .pl-card { border-left: 3px solid var(--navy); }
+    .pl-cg .pl-card strong { color: var(--navy); }
+    .pl-final { background: var(--navy) !important; border-color: var(--navy) !important; border-left-color: var(--orange) !important; margin-top: 4px; }
+    .pl-final strong { color: var(--orange) !important; }
+    .pl-final span { color: rgba(255,255,255,0.75) !important; }
+    /* Connectors */
+    .pl-conn {
+      width: 42px; flex-shrink: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: var(--white);
+      border-left: 1px solid var(--gray-200);
+      border-right: 1px solid var(--gray-200);
+      gap: 8px; padding: 8px 0;
+    }
+    .pl-conn-arrow {
+      width: 18px; height: 18px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pl-conn-arrow::before {
+      content: ''; display: block;
+      width: 0; height: 0;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-left: 14px solid var(--orange);
+    }
+    .pl-conn-label {
+      font-size: 8px; font-weight: 800; color: var(--orange);
+      text-transform: uppercase; letter-spacing: 0.8px;
+      text-align: center; line-height: 1.5;
+      writing-mode: vertical-rl; transform: rotate(180deg);
+    }
+
+    /* === TIER CARDS === */
+    .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 32px; }
+    .tier-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 10px; padding: 28px 22px; position: relative; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .tier-card.featured { border-color: var(--maroon); border-width: 2px; }
+    .tier-card.featured::before { content: 'Most Common Entry'; position: absolute; top: -12px; left: 16px; background: var(--maroon); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.5px; }
+    .tier-name { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--maroon); margin-bottom: 10px; }
+    .tier-price { font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .tier-timeline { font-size: 12px; color: var(--gray-600); margin-bottom: 16px; }
+    .tier-profile { font-size: 13px; color: var(--gray-600); line-height: 1.55; margin-bottom: 14px; }
+    .tier-card ul { padding-left: 16px; }
+    .tier-card ul li { font-size: 12px; color: var(--gray-600); margin-bottom: 5px; }
+
+    /* === ENTRY PRODUCT === */
+    .entry-product { background: linear-gradient(135deg, var(--maroon) 0%, var(--navy) 100%); border-radius: 10px; padding: 32px 36px; color: #fff; margin-top: 32px; display: flex; align-items: flex-start; gap: 40px; }
+    .entry-product h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .entry-product p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+    .entry-details { flex-shrink: 0; width: 260px; text-align: right; }
+    .entry-price { font-size: 28px; font-weight: 800; color: var(--orange); }
+    .entry-meta { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+    /* === ROI CALCULATOR === */
+    .roi-wrap { background: var(--white); border: 1px solid var(--gray-200); border-radius: 12px; padding: 44px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .roi-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+    .input-group label { display: block; font-size: 14px; font-weight: 600; color: var(--gray-800); margin-bottom: 7px; }
+    .input-group .hint { font-size: 12px; color: var(--gray-600); margin-top: 4px; }
+    .input-prefix { display: flex; align-items: center; border: 2px solid var(--gray-200); border-radius: 6px; background: #fff; transition: border-color 0.2s; }
+    .input-prefix:focus-within { border-color: var(--maroon); }
+    .input-prefix .dollar-sign { padding: 0 6px 0 13px; font-size: 16px; color: var(--gray-600); user-select: none; flex-shrink: 0; }
+    .input-prefix input[type="number"] { border: none !important; outline: none; padding: 11px 12px 11px 2px !important; font-size: 16px; font-family: 'Inter', sans-serif; flex: 1; background: transparent; color: var(--gray-900); min-width: 0; width: auto !important; border-radius: 0 !important; box-shadow: none !important; }
+    .input-prefix input::placeholder { color: var(--gray-400); }
+    input[type="number"], select {
+      width: 100%; padding: 11px 14px; border: 2px solid var(--gray-200);
+      border-radius: 6px; font-size: 16px; font-family: 'Inter', sans-serif;
+      color: var(--text); background: var(--white); transition: border-color 0.2s;
+    }
+    input[type="number"]:focus, select:focus { outline: none; border-color: var(--maroon); }
+    .roi-results-panel { display: none; background: linear-gradient(135deg, var(--maroon) 0%, var(--navy) 100%); border-radius: 10px; padding: 32px; }
+    .roi-results-panel.show { display: block; }
+    .roi-tier-badge { display: inline-block; background: var(--orange); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+    .roi-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 4px; }
+    .roi-metric { text-align: center; padding: 16px; background: rgba(255,255,255,0.08); border-radius: 8px; }
+    .roi-metric .val { font-size: 26px; font-weight: 800; color: #fff; display: block; margin-bottom: 5px; }
+    .roi-metric .val.accent { color: var(--orange); }
+    .roi-metric .lbl { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.4; }
+    .roi-placeholder { text-align: center; padding: 36px; background: var(--beige); border-radius: 10px; color: var(--gray-600); font-size: 15px; }
+
+    /* === GTM === */
+    .gtm-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 10px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .gtm-num { font-size: 52px; font-weight: 800; color: var(--gray-200); line-height: 1; margin-bottom: 6px; }
+    .gtm-card h3 { font-size: 17px; font-weight: 700; color: var(--maroon); margin-bottom: 10px; }
+    .gtm-card p { font-size: 14px; color: var(--gray-600); line-height: 1.65; margin-bottom: 12px; }
+    .gtm-card ul { padding-left: 18px; }
+    .gtm-card ul li { font-size: 13px; color: var(--gray-600); margin-bottom: 5px; }
+    .revenue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+    .rev-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 24px; text-align: center; }
+    .rev-year { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+    .rev-amount { font-size: 30px; font-weight: 800; color: var(--orange); margin-bottom: 6px; }
+    .rev-detail { font-size: 13px; color: rgba(255,255,255,0.65); }
+
+    /* === NEXT STEPS === */
+    .steps-list { list-style: none; }
+    .steps-list li { display: flex; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--gray-200); align-items: flex-start; }
+    .steps-list li:last-child { border-bottom: none; }
+    .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--beige); border: 2px solid var(--maroon); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: var(--maroon); flex-shrink: 0; margin-top: 2px; }
+    .step-body h4 { font-size: 16px; font-weight: 600; color: var(--gray-800); margin-bottom: 4px; }
+    .step-body p { font-size: 14px; color: var(--gray-600); line-height: 1.55; }
+    .owner-pill { display: inline-block; background: var(--beige); color: var(--maroon); font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 20px; margin-top: 6px; }
+
+    /* === MERMAID === */
+    .mermaid-wrap { background: var(--white); border: 1px solid var(--gray-200); border-radius: 10px; padding: 28px; margin: 28px 0; overflow-x: auto; text-align: center; }
+
+    /* === FOOTER === */
+    footer { background: var(--gray-800); color: rgba(255,255,255,0.55); padding: 28px 40px; text-align: center; font-size: 13px; }
+    footer strong { color: #fff; }
+
+    /* === COMPONENT MAP === */
+    .comp-map-stats { display: flex; gap: 0; margin-bottom: 32px; background: var(--navy); border-radius: 10px; overflow: hidden; }
+    .comp-map-stat { flex: 1; padding: 20px 24px; text-align: center; border-right: 1px solid rgba(255,255,255,0.12); }
+    .comp-map-stat:last-child { border-right: none; }
+    .comp-map-stat-num { font-size: 34px; font-weight: 800; color: var(--orange); display: block; line-height: 1; margin-bottom: 6px; }
+    .comp-map-stat-label { font-size: 11px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.7px; }
+    .comp-map-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .comp-card { border-radius: 10px; overflow: hidden; border: 1px solid var(--gray-200); background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+    .comp-card-hdr { padding: 13px 16px; display: flex; align-items: center; gap: 10px; color: #fff; }
+    .comp-card-hdr svg { width: 20px; height: 20px; flex-shrink: 0; opacity: 0.88; }
+    .comp-cat-name { font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.8px; }
+    .comp-cat-count { margin-left: auto; font-size: 10.5px; opacity: 0.7; background: rgba(255,255,255,0.18); border-radius: 10px; padding: 1px 8px; flex-shrink: 0; }
+    .comp-card-body { padding: 8px 14px 6px; }
+    .comp-row { display: flex; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid #f0f0f0; }
+    .comp-row:last-child { border-bottom: none; }
+    .comp-os { font-size: 10.5px; font-weight: 600; color: #7a3000; background: #fff3e0; border: 1px solid #ffc982; border-radius: 4px; padding: 2px 7px; flex-shrink: 0; line-height: 1.5; white-space: nowrap; }
+    .comp-arr { color: var(--maroon); font-size: 13px; margin: 0 8px; flex-shrink: 0; padding-top: 2px; font-weight: 700; }
+    .comp-pc { font-size: 11.5px; color: var(--gray-700); line-height: 1.45; }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 920px) {
+      .stat-grid, .tier-grid { grid-template-columns: repeat(2, 1fr); }
+      .roi-inputs, .roi-metrics { grid-template-columns: 1fr; }
+      .two-stage { grid-template-columns: 1fr; }
+      .stage-arrow-col { transform: rotate(90deg); padding: 12px 0; }
+      .hero-title { font-size: 44px; }
+      .nav-links { display: none; }
+      .phase-flow { flex-direction: column; gap: 12px; }
+      .pipeline { flex-direction: column; }
+      .pl-conn { flex-direction: row; min-height: 40px; width: 100%; justify-content: center; }
+      .pl-conn-arrow { border-left: none; border-top: 14px solid var(--orange); border-right: 7px solid transparent; border-bottom: 7px solid transparent; width: 0; height: 0; }
+.entry-product { flex-direction: column; gap: 20px; }
+      .entry-details { text-align: left; }
+      .comp-map-grid { grid-template-columns: repeat(2, 1fr); }
+      .comp-map-stats { flex-wrap: wrap; }
+      .comp-map-stat { min-width: 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    }
+    @media print {
+      #navbar, .hero-btns { display: none; }
+      section { padding: 36px 20px; }
+      .tier-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    /* === COST REALITY === */
+    .scenario-card { background: var(--beige); border-left: 4px solid var(--orange); border-radius: 0 10px 10px 0; padding: 20px 24px; margin-bottom: 32px; }
+    .scenario-card h4 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .scenario-specs { display: flex; gap: 36px; flex-wrap: wrap; }
+    .scenario-spec strong { display: block; font-size: 16px; font-weight: 800; color: var(--gray-900); margin-bottom: 3px; }
+    .scenario-spec span { font-size: 12px; color: var(--gray-600); }
+    .cost-grid { display: grid; grid-template-columns: 1fr 56px 1fr; gap: 0; margin: 0 0 24px; align-items: start; }
+    .cost-col { border-radius: 10px; overflow: hidden; }
+    .cost-col-header { padding: 18px 22px; }
+    .cost-col-header .cost-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.65; margin-bottom: 4px; }
+    .cost-col-header .cost-system { font-size: 19px; font-weight: 800; }
+    .cost-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 11px 22px; border-top: 1px solid rgba(0,0,0,0.07); gap: 16px; }
+    .cost-row-label { font-size: 13px; color: var(--gray-800); flex: 1; line-height: 1.4; }
+    .cost-row-sub { font-size: 11px; color: var(--gray-500); display: block; margin-top: 3px; line-height: 1.4; }
+    .cost-row-amt { font-size: 14px; font-weight: 700; white-space: nowrap; padding-top: 1px; }
+    .cost-total-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; font-size: 16px; font-weight: 800; border-top: 2px solid; }
+    .cost-os { border: 2px solid rgba(148,18,44,0.2); }
+    .cost-os .cost-col-header { background: var(--maroon); color: #fff; }
+    .cost-os .cost-col-header .cost-label { color: rgba(255,255,255,0.7); }
+    .cost-os .cost-total-row { background: rgba(148,18,44,0.06); color: var(--maroon); border-color: rgba(148,18,44,0.2); }
+    .cost-os .cost-row-amt { color: var(--maroon); }
+    .cost-pc { border: 2px solid rgba(26,92,26,0.2); }
+    .cost-pc .cost-col-header { background: #1a5c1a; color: #fff; }
+    .cost-pc .cost-col-header .cost-label { color: rgba(255,255,255,0.7); }
+    .cost-pc .cost-total-row { background: rgba(26,92,26,0.06); color: #1a5c1a; border-color: rgba(26,92,26,0.2); }
+    .cost-pc .cost-row-amt { color: #1a5c1a; }
+    .cost-zero-row { background: rgba(26,92,26,0.04); }
+    .cost-vs-col { display: flex; align-items: flex-start; justify-content: center; font-size: 20px; font-weight: 900; color: var(--gray-400); padding-top: 72px; }
+    .cost-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+    .cost-stat { background: var(--beige); border-radius: 10px; padding: 24px 20px; text-align: center; }
+    .cost-stat-num { font-size: 36px; font-weight: 900; color: var(--maroon); line-height: 1; margin-bottom: 8px; }
+    .cost-stat-lbl { font-size: 13px; color: var(--gray-600); line-height: 1.5; }
+    @media (max-width: 768px) {
+      .cost-grid { grid-template-columns: 1fr; }
+      .cost-vs-col { padding: 10px 0; font-size: 16px; }
+      .cost-stat-grid { grid-template-columns: 1fr; }
+      .scenario-specs { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================ NAVIGATION -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">SHIFT <span>|</span> Damco</a>
+  <ul class="nav-links">
+    <li><a href="#executive-summary">Overview</a></li>
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#odc">ODC Reality</a></li>
+    <li><a href="#customers">Target Customers</a></li>
+    <li><a href="#offering">The Offering</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+    <li><a href="#ai-engine">AI Engine</a></li>
+    <li><a href="#mapping">Component Map</a></li>
+    <li><a href="#tiers">Tiers</a></li>
+    <li><a href="#roi-calculator">ROI Calculator</a></li>
+    <li><a href="#cost-reality">Cost Reality</a></li>
+    <li><a href="#gtm">Go-to-Market</a></li>
+    <li><a href="#objections">Sales Toolkit</a></li>
+    <li><a href="#qualify">Qualify</a></li>
+    <li><a href="#next-steps">Next Steps</a></li>
+    <li><a href="#readiness">Readiness</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================ HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Internal Briefing Document &nbsp;/&nbsp; Damco Strategy &nbsp;/&nbsp; April 2026</div>
+    <div class="hero-title">SHIFT <span>by Damco</span></div>
+    <div class="hero-subtitle">OutSystems to Pro Code Modernization Service</div>
+    <div class="hero-tagline">"Stop renting your application. Own it."</div>
+    <p class="hero-desc">
+      An AI-native service that modernizes OutSystems applications into pro code your team owns permanently.
+      One structured engagement. Full IP transfer. No license dependency. Growth is free.
+    </p>
+    <div class="hero-btns">
+      <a href="#methodology" class="btn-primary">See the Methodology</a>
+      <a href="#roi-calculator" class="btn-outline">Calculate Your ROI</a>
+    </div>
+    <div class="hero-meta">Prepared by Manish Gupta, VP Enterprise Apps &amp; Strategy &nbsp; | &nbsp; Confidential</div>
+  </div>
+</section>
+
+<!-- ============================================================ HOW TO READ -->
+<div style="background:#1a1a2e;border-bottom:3px solid var(--orange);padding:18px 0;">
+  <div class="container" style="display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;">
+    <div style="font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--orange);white-space:nowrap;padding-top:2px;">How to Read This</div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+      <div style="border-left:2px solid rgba(255,148,8,0.4);padding-left:12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Part 1: Market</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">Overview, The Problem, ODC Reality, Target Customers</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px;">CEO / Marketing: start here</div>
+      </div>
+      <div style="border-left:2px solid rgba(255,148,8,0.4);padding-left:12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Part 2: Offering</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">What SHIFT Is, Methodology, AI Engine, Component Map</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px;">CTO / Delivery: technical depth here</div>
+      </div>
+      <div style="border-left:2px solid rgba(255,148,8,0.4);padding-left:12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Part 3: Commercial</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">Tiers and Pricing, ROI Calculator, Cost Reality</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px;">CEO / Finance: numbers here</div>
+      </div>
+      <div style="border-left:2px solid rgba(255,148,8,0.4);padding-left:12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Part 4: Sales</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">Go-to-Market, Objection Handler, Qualification Matrix, Readiness</div>
+        <div style="font-size:11px;color:rgba(255,255,255,0.35);margin-top:4px;">Sales team: your toolkit is here</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ EXECUTIVE SUMMARY -->
+<section id="executive-summary" class="bg-white">
+  <div class="container">
+    <div class="section-label">Executive Summary</div>
+    <h2 class="section-title">The Opportunity in One View</h2>
+    <p class="section-intro">
+      OutSystems has 1,800+ enterprise customers paying subscription fees that grow with every feature shipped and every user onboarded.
+      SHIFT is Damco's AI-native exit program: we capture the complete application intelligence, produce a technology-neutral blueprint,
+      then generate pro code in the customer's chosen stack. The license disappears. The code is owned permanently.
+    </p>
+
+    <div class="stat-grid">
+      <div class="stat-box">
+        <span class="stat-number">1,800+</span>
+        <div class="stat-label">Enterprise OutSystems customers paying $36K to $340K per year in license fees</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">$220K</span>
+        <div class="stat-label">Average annual enterprise OutSystems license spend, growing with every new feature and user</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">First</span>
+        <div class="stat-label">No established competitor offers OutSystems-to-pro-code migration with an AI-native methodology</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-number">14 mo</span>
+        <div class="stat-label">Typical break-even on SHIFT investment for a $100K/year OutSystems customer</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>What SHIFT Is</th><th>What SHIFT Is Not</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A one-time, fixed-price modernization engagement</td><td>A time-and-materials rewrite project</td></tr>
+        <tr><td>AI-powered application intelligence capture + AI-assisted code generation</td><td>A manual analysis or a template-based migration</td></tr>
+        <tr><td>Technology agnostic: customer chooses the target stack</td><td>A "Damco stack" service with a prescribed technology</td></tr>
+        <tr><td>A permanent exit from OutSystems license dependency</td><td>A platform switch (OS to Mendix or another low-code tool)</td></tr>
+        <tr><td>3x faster than traditional modernization via AI acceleration</td><td>A 2-year enterprise SI engagement</td></tr>
+        <tr><td>Full IP transfer: 100% source code in customer's Git on handover day</td><td>A managed service or outsourced development arrangement</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ THE PROBLEM -->
+<section id="problem" class="bg-beige">
+  <div class="container">
+    <div class="section-label">The Commercial Problem</div>
+    <h2 class="section-title">The Growth Penalty</h2>
+    <p class="section-intro">
+      The OutSystems license is not just expensive. It is structured to punish business success.
+      As the application grows and the business grows, the license bill grows on two dimensions simultaneously.
+      This is the core pain point SHIFT addresses.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:32px;">
+      <div class="callout">
+        <div class="callout-title">Dimension 1: Feature Growth (AO Escalation)</div>
+        <p>Every element in an OutSystems application is an Application Object: every screen, server action, client action, entity, and UI block. When a development team ships a new feature, they add AOs. More AOs means a higher license tier. The licensing model is designed so that building features directly increases the license cost, regardless of whether the feature generates revenue.</p>
+      </div>
+      <div class="callout callout-orange">
+        <div class="callout-title">Dimension 2: User Growth (Per-User Cost)</div>
+        <p>Every user of the OutSystems application, whether an internal employee, a paying external customer, a free trial user, or a partner, adds to the license cost. The platform does not distinguish between users who generate revenue and users who do not. Every onboarded user increments the bill.</p>
+      </div>
+      <div class="callout" style="border-left-color:var(--navy);">
+        <div class="callout-title" style="color:var(--navy);">Dimension 3: Infrastructure Add-ons Scale with AOs</div>
+        <p>Every major enterprise add-on (Sentry, High Availability, Production and Non-Production Environments) is also priced per AO tier. When the team ships enough features to cross a tier boundary, all enabled add-ons reprice simultaneously. This is the hidden multiplier in the growth penalty.</p>
+      </div>
+    </div>
+
+    <!-- AO Cliff explainer -->
+    <div style="background:var(--white);border:1px solid var(--gray-200);border-radius:10px;padding:28px;margin-bottom:28px;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+      <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--navy);margin-bottom:12px;">The AO Cliff Effect: What Happens When You Cross 600 AOs</div>
+      <p style="font-size:14px;color:var(--gray-600);line-height:1.65;margin-bottom:16px;">
+        AO packs are sold in blocks of 150. A customer on 600 AOs who ships one feature that adds a single AO crosses to the next pricing tier.
+        At that moment, every enabled add-on reprices simultaneously. Based on OutSystems's published Unified Pricing Calculator:
+      </p>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:0;font-size:13px;">
+        <div style="padding:10px 14px;background:var(--maroon);color:#fff;font-weight:700;font-size:11px;letter-spacing:0.5px;">Add-on</div>
+        <div style="padding:10px 14px;background:var(--maroon);color:#fff;font-weight:700;font-size:11px;letter-spacing:0.5px;">At 600 AOs</div>
+        <div style="padding:10px 14px;background:var(--maroon);color:#fff;font-weight:700;font-size:11px;letter-spacing:0.5px;">At 601 AOs</div>
+        <div style="padding:10px 14px;background:var(--maroon);color:#fff;font-weight:700;font-size:11px;letter-spacing:0.5px;">Annual Increase</div>
+        <div style="padding:10px 14px;background:var(--beige);border-bottom:1px solid var(--gray-200);">Sentry (24x7 Support + HA)</div>
+        <div style="padding:10px 14px;background:var(--beige);border-bottom:1px solid var(--gray-200);">$31,600</div>
+        <div style="padding:10px 14px;background:var(--beige);border-bottom:1px solid var(--gray-200);">$73,700</div>
+        <div style="padding:10px 14px;background:var(--beige);border-bottom:1px solid var(--gray-200);color:#c0392b;font-weight:700;">+$42,100</div>
+        <div style="padding:10px 14px;background:#fff;border-bottom:1px solid var(--gray-200);">High Availability</div>
+        <div style="padding:10px 14px;background:#fff;border-bottom:1px solid var(--gray-200);">$61,400</div>
+        <div style="padding:10px 14px;background:#fff;border-bottom:1px solid var(--gray-200);">$129,900</div>
+        <div style="padding:10px 14px;background:#fff;border-bottom:1px solid var(--gray-200);color:#c0392b;font-weight:700;">+$68,500</div>
+        <div style="padding:10px 14px;background:var(--beige);border-bottom:1px solid var(--gray-200);">Production Environment (per env)</div>
+        <div style="padding:10px 14px;background:var(--beige);border-bottom:1px solid var(--gray-200);">$33,300</div>
+        <div style="padding:10px 14px;background:var(--beige);border-bottom:1px solid var(--gray-200);">$70,200</div>
+        <div style="padding:10px 14px;background:var(--beige);border-bottom:1px solid var(--gray-200);color:#c0392b;font-weight:700;">+$36,900</div>
+        <div style="padding:10px 14px;background:#fff;border-bottom:1px solid var(--gray-200);">Non-Production Environment (per env)</div>
+        <div style="padding:10px 14px;background:#fff;border-bottom:1px solid var(--gray-200);">$15,800</div>
+        <div style="padding:10px 14px;background:#fff;border-bottom:1px solid var(--gray-200);">$31,600</div>
+        <div style="padding:10px 14px;background:#fff;border-bottom:1px solid var(--gray-200);color:#c0392b;font-weight:700;">+$15,800</div>
+        <div style="padding:12px 14px;background:var(--navy);color:#fff;font-weight:800;border-radius:0 0 0 6px;">Total infrastructure impact</div>
+        <div style="padding:12px 14px;background:var(--navy);color:#fff;font-weight:600;">$80,700/yr</div>
+        <div style="padding:12px 14px;background:var(--navy);color:#fff;font-weight:600;">$175,500/yr</div>
+        <div style="padding:12px 14px;background:var(--navy);color:var(--orange);font-weight:800;border-radius:0 0 6px 0;">+$94,800/yr</div>
+      </div>
+      <p style="font-size:13px;color:var(--gray-600);margin-top:12px;line-height:1.6;">
+        A single feature push that crosses the 600 AO boundary adds nearly $95,000 per year to the infrastructure bill, before the AO pack cost increase is counted.
+        In pro code, infrastructure (monitoring, HA, environments) scales with compute and data usage, not with the number of features in the application.
+        A team that ships 50 new features pays the same infrastructure bill as before.
+      </p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Business Activity</th>
+          <th>Revenue Impact</th>
+          <th>License + Infrastructure Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ship a new revenue-generating feature</td>
+          <td>+Revenue (if adopted)</td>
+          <td>+License cost (AO rises). If AO tier boundary crossed: +$95K+ infrastructure cascade</td>
+        </tr>
+        <tr>
+          <td>Acquire a new paying customer</td>
+          <td>+Revenue</td>
+          <td>+License cost (user count rises)</td>
+        </tr>
+        <tr>
+          <td>Offer a free trial or freemium tier</td>
+          <td>$0 immediate revenue</td>
+          <td>+License cost (trial users are named users, same as paying)</td>
+        </tr>
+        <tr>
+          <td>Build a competitive parity feature</td>
+          <td>Churn reduction (no direct revenue)</td>
+          <td>+License cost (AO rises). Possible infrastructure tier jump</td>
+        </tr>
+        <tr>
+          <td>Add internal employees to the platform</td>
+          <td>Productivity gain (no direct revenue)</td>
+          <td>+License cost (every employee is a named user)</td>
+        </tr>
+        <tr>
+          <td>Expand to a new region or department</td>
+          <td>Revenue potential (deferred)</td>
+          <td>+License cost (immediate). Additional environment at AO-linked price</td>
+        </tr>
+        <tr>
+          <td>Build an MVP or test a product idea</td>
+          <td>$0 (hypothesis, not validated)</td>
+          <td>+License cost (experimental screens add AOs permanently)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">The Sales Question That Opens Every SHIFT Conversation</div>
+      <p><em>"How many of your OutSystems users are generating direct revenue? How many of your features were built to match a competitor or support an internal process, not to generate a sale? That proportion of your OutSystems license is a pure cost with no return. And if you have Sentry or High Availability enabled, that proportion of your infrastructure bill also has no return."</em></p>
+      <p style="margin-top:10px;font-size:14px;color:var(--gray-600);">When a customer cannot answer this favorably, the case for SHIFT builds immediately. After SHIFT, there is no answer required. Growth is free: zero AO penalty, zero per-user cost, no infrastructure tier jumps, no matter how many features are shipped or users onboarded.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ODC REALITY -->
+<section id="odc" class="bg-white">
+  <div class="container">
+    <div class="section-label">Market Clarity</div>
+    <h2 class="section-title">The ODC Reality: Our Pitch Does Not Depend on Forced Migration</h2>
+    <p class="section-intro">
+      OutSystems has introduced OutSystems Developer Cloud (ODC) as its next-generation platform, but it is not forcing customers off O11.
+      O11 and ODC coexist. This matters because our pitch must be grounded in a more durable truth.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:32px;">
+      <div style="background:var(--beige);border-radius:10px;padding:24px;">
+        <div style="font-size:13px;font-weight:700;color:var(--maroon);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Customers on O11</div>
+        <p style="font-size:14px;color:var(--gray-600);line-height:1.6;">Continue paying full license costs. O11 is not being sunset. The license clock keeps running with no exit strategy unless they act.</p>
+      </div>
+      <div style="background:var(--beige);border-radius:10px;padding:24px;">
+        <div style="font-size:13px;font-weight:700;color:var(--maroon);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Customers Moving to ODC</div>
+        <p style="font-size:14px;color:var(--gray-600);line-height:1.6;">Face a re-architecture effort (O11 modules are not ODC-compatible). And they land on a higher-cost tier: ODC starts at $36,300/year minimum.</p>
+      </div>
+      <div style="background:var(--beige);border-radius:10px;padding:24px;">
+        <div style="font-size:13px;font-weight:700;color:var(--maroon);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">In Both Cases</div>
+        <p style="font-size:14px;color:var(--gray-600);line-height:1.6;">The license continues. The growth penalty continues. The vendor dependency continues. SHIFT ends all three, regardless of which version the customer is on.</p>
+      </div>
+    </div>
+
+    <div class="callout callout-orange">
+      <div class="callout-title">The Pitch That Holds In Every Scenario</div>
+      <p><em>"Whether you stay on O11, move to ODC, or use both: you keep paying. What if you modernized your application once, owned the code permanently, and eliminated that cost entirely? AI makes this achievable in weeks, not years."</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ TARGET CUSTOMERS -->
+<section id="customers" class="bg-beige">
+  <div class="container">
+    <div class="section-label">Market Targeting</div>
+    <h2 class="section-title">Who We Are Targeting</h2>
+    <p class="section-intro">
+      The addressable market is 1,800 to 2,600 enterprise OutSystems customers globally.
+      Of these, 100 to 300 per year are actively evaluating their options.
+      SHIFT targets the mid-market segment where the license cost is high enough to justify the investment and small enough to execute quickly.
+    </p>
+
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:start;">
+      <div>
+        <table>
+          <thead><tr><th>ICP Attribute</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Company size</td><td>200 to 3,000 employees (mid-market)</td></tr>
+            <tr><td>OutSystems spend</td><td>$36K to $250K per year</td></tr>
+            <tr><td>Application portfolio</td><td>1 to 5 OutSystems O11 applications</td></tr>
+            <tr><td>Application age</td><td>3+ years on the platform</td></tr>
+            <tr><td>Industries</td><td>Insurance, financial services, manufacturing, healthcare, logistics, retail</td></tr>
+            <tr><td>Decision maker</td><td>CTO, CIO, VP Engineering, or VP IT</td></tr>
+            <tr><td>Geography</td><td>US (597 verified customers), Europe (Netherlands, UK, Portugal), Asia-Pacific</td></tr>
+            <tr><td>Pain signal</td><td>License renewal approaching, ODC transition required, mobile quality gap, new technical leadership</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13px;color:var(--gray-600);margin-top:8px;"><strong>Secondary ICP: ISVs</strong> that built their commercial product on OutSystems and are losing enterprise deals because prospects will not accept the vendor dependency.</p>
+      </div>
+      <div>
+        <div style="background:var(--white);border-radius:10px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;">9 Buyer Trigger Events</div>
+          <ul class="steps-list" style="font-size:0;">
+            <li style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--orange);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">1</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">License bill growing faster than business value delivered</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--orange);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">2</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">Free trial or freemium strategy blocked by per-user cost</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--orange);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">3</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">Competitive feature pressure with no revenue return</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--maroon);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">4</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">License renewal window 3 to 6 months out</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--maroon);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">5</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">Native mobile quality requirement (Cordova wrapper is not acceptable)</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--maroon);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">6</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">New CTO or CIO appointment auditing vendor lock-in</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--maroon);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">7</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">PE or VC acquisition identifying license cost as an EBITDA item</span>
+            </li>
+            <li style="padding:10px 0;border-bottom:1px solid var(--gray-200);display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--maroon);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">8</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">OutSystems developer departure, replacement impossible to find</span>
+            </li>
+            <li style="padding:10px 0;display:flex;gap:10px;align-items:flex-start;">
+              <span style="background:var(--maroon);color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;">9</span>
+              <span style="font-size:13px;color:var(--gray-800);line-height:1.5;">Geographic or departmental expansion at per-user cost before ROI is proven</span>
+            </li>
+          </ul>
+          <p style="font-size:11px;color:var(--gray-600);margin-top:10px;">Items 1, 2, 3 have the strongest commercial signal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ THE OFFERING -->
+<section id="offering" class="bg-white">
+  <div class="container">
+    <div class="section-label">The Offering</div>
+    <h2 class="section-title">How SHIFT Works: Two Structurally Separate Stages</h2>
+    <p class="section-intro">
+      SHIFT is built on a two-stage architecture. Stage 1 extracts complete application intelligence and produces a technology-neutral blueprint.
+      Stage 2 generates code from that blueprint in the customer's chosen technology stack.
+      This separation is what makes technology choice possible, and it is a genuine differentiator no other migration service offers.
+    </p>
+
+    <div class="two-stage">
+      <div class="stage-box stage-1">
+        <div class="stage-tag">Stage 1</div>
+        <h3>Reverse Engineering</h3>
+        <p>AI agents traverse the live OutSystems application and extract its complete intelligence: every screen, every entity, every business logic flow, every integration, and every design token.</p>
+        <p>The extraction is entirely technology-agnostic. No code is written. No technology is assumed. The AI captures what the application does, not how it was built.</p>
+        <div class="stage-output">
+          <div class="out-label">Output</div>
+          <div class="out-value">PRD Blueprint (Technology-Neutral)</div>
+        </div>
+        <div class="stage-output" style="margin-top:8px;">
+          <div class="out-label">Contains</div>
+          <div class="out-value" style="font-size:13px;font-weight:400;color:rgba(255,255,255,0.8);">Every screen spec, data model, business logic rule, integration contract, design system token</div>
+        </div>
+      </div>
+      <div class="stage-arrow-col">
+        <div class="arrow-wrap">
+          <div class="arrow-line"></div>
+          <div class="arrow-caption">Technology-neutral handoff</div>
+        </div>
+      </div>
+      <div class="stage-box stage-2">
+        <div class="stage-tag">Stage 2</div>
+        <h3>Code Generation</h3>
+        <p>The PRD is handed to AI code generators configured for the customer's chosen technology stack. Because the PRD is technology-agnostic, it can drive code generation in any language, any framework, any cloud.</p>
+        <p>The AI reads the same blueprint and writes React, Angular, Flutter, .NET, or Spring Boot based entirely on what the customer specifies in IDEATE.</p>
+        <div class="stage-output">
+          <div class="out-label">Output</div>
+          <div class="out-value">Production Code (Your Chosen Stack)</div>
+        </div>
+        <div class="stage-output" style="margin-top:8px;">
+          <div class="out-label">Delivered In</div>
+          <div class="out-value" style="font-size:13px;font-weight:400;color:rgba(255,255,255,0.8);">React, Angular, Flutter, .NET, Spring Boot, FastAPI, or any other customer-specified stack</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-orange">
+      <div class="callout-title">The Competitive Line</div>
+      <p><em>"Tell us the technology your team already knows, your cloud provider, and your DevOps toolchain. We will deliver your application in exactly that stack, because our AI works from a technology-agnostic blueprint, not a template."</em></p>
+    </div>
+
+    <h3 style="font-size:20px;font-weight:700;color:var(--maroon);margin:40px 0 16px;">You Choose the Technology Stack</h3>
+    <p style="font-size:15px;color:var(--gray-600);margin-bottom:20px;line-height:1.7;">IDEATE begins with a half-day Stack Selection Workshop with the customer's CTO and Damco's architect. All 8 layers are decided per the customer's existing environment, hiring plans, and cloud agreements.</p>
+
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Technology Options</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="tech-layer" style="color:var(--maroon);font-weight:700;">Web Frontend</td><td>React / Next.js, Angular, Vue / Nuxt, Blazor</td></tr>
+        <tr><td class="tech-layer" style="color:var(--maroon);font-weight:700;">Mobile</td><td>Flutter, React Native, Swift (iOS native), Kotlin (Android native), .NET MAUI</td></tr>
+        <tr><td class="tech-layer" style="color:var(--maroon);font-weight:700;">Backend API</td><td>NestJS, Express, ASP.NET Core, Java Spring Boot, Python FastAPI, Go (Gin/Echo)</td></tr>
+        <tr><td class="tech-layer" style="color:var(--maroon);font-weight:700;">Database</td><td>PostgreSQL, MySQL, SQL Server, Oracle, MongoDB, DynamoDB, CosmosDB</td></tr>
+        <tr><td class="tech-layer" style="color:var(--maroon);font-weight:700;">Cloud</td><td>Microsoft Azure, AWS, Google Cloud, on-premise (Kubernetes, Docker)</td></tr>
+        <tr><td class="tech-layer" style="color:var(--maroon);font-weight:700;">CI/CD</td><td>GitHub Actions, Azure DevOps, GitLab CI, Bitbucket Pipelines, Jenkins</td></tr>
+        <tr><td class="tech-layer" style="color:var(--maroon);font-weight:700;">Auth / Identity</td><td>Azure AD / Entra ID, Auth0, Okta, Keycloak, AWS Cognito, custom OIDC</td></tr>
+        <tr><td class="tech-layer" style="color:var(--maroon);font-weight:700;">Observability</td><td>Azure Monitor / App Insights, Datadog, Grafana + Prometheus, ELK Stack, Dynatrace</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ METHODOLOGY -->
+<section id="methodology" class="bg-beige">
+  <div class="container">
+    <div class="section-label">Methodology</div>
+    <h2 class="section-title">The SHIFT Methodology: Five Phases</h2>
+    <p class="section-intro">
+      Every SHIFT engagement follows five structured phases, and the acronym is the methodology: <strong>S</strong>can, <strong>H</strong>arvest, <strong>I</strong>deate, <strong>F</strong>orge, <strong>T</strong>ransfer. Customers have formal sign-off gates at Phase 2 (PRD approval) and Phase 3 (architecture approval).
+      Nothing enters development without customer validation of the specification.
+    </p>
+
+    <div class="mermaid-wrap">
+      <div class="mermaid">
+flowchart LR
+    S1["SCAN\n2 weeks"] --> S2["HARVEST\n2 weeks"] --> G1{"PRD\nSign-off"} --> S3["IDEATE\n1 week"] --> G2{"Architecture\nApproval"} --> S4["FORGE\n4-16 weeks"] --> S5["TRANSFER\n2 weeks"]
+    style S1 fill:#94122C,stroke:#94122C,color:#fff,rx:8
+    style S2 fill:#7a1025,stroke:#7a1025,color:#fff,rx:8
+    style G1 fill:#FF9408,stroke:#FF9408,color:#fff
+    style S3 fill:#5c2a4a,stroke:#5c2a4a,color:#fff,rx:8
+    style G2 fill:#FF9408,stroke:#FF9408,color:#fff
+    style S4 fill:#3d3460,stroke:#3d3460,color:#fff,rx:8
+    style S5 fill:#1A3A5C,stroke:#1A3A5C,color:#fff,rx:8
+      </div>
+    </div>
+
+    <table>
+      <colgroup>
+        <col style="width:110px;">
+        <col style="width:80px;">
+        <col style="width:auto;">
+        <col style="width:260px;">
+      </colgroup>
+      <thead>
+        <tr><th>Phase</th><th>Duration</th><th>What Happens</th><th>Output</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. SCAN</strong></td>
+          <td>2 weeks</td>
+          <td>AI browser agents traverse every screen. Data tab crawled: entities, relationships, attributes. Server Actions, Client Actions, Timers, BPT processes documented. Integrations inventoried. Design system extracted.</td>
+          <td><strong>Application Inventory Report</strong> with screen count, complexity ratings, effort estimate, risk flags</td>
+        </tr>
+        <tr>
+          <td><strong>2. HARVEST</strong></td>
+          <td>2 weeks</td>
+          <td>AI synthesizes captured material into a complete PRD. Full data model designed. OfflineFlow duplicate screens collapsed. Gap analysis produced. Design system document completed.</td>
+          <td><strong>PRD + Design System Document</strong><br><span style="background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline-block;margin-top:5px;">Customer gate</span></td>
+        </tr>
+        <tr>
+          <td><strong>3. IDEATE</strong></td>
+          <td>1 week</td>
+          <td>Stack Selection Workshop with customer's CTO. Target technology locked per all 8 layers. Full pro code architecture ideated: frontend, backend, auth, CI/CD, observability, data migration strategy.</td>
+          <td><strong>Technical Architecture Document</strong><br><span style="background:var(--orange);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline-block;margin-top:5px;">Customer gate</span></td>
+        </tr>
+        <tr>
+          <td><strong>4. FORGE</strong></td>
+          <td>4-16 weeks</td>
+          <td>AI generates 70-80% of boilerplate. Damco engineers handle complex business logic, design fidelity, and integration implementation. Weekly milestone demos. Test suite forged alongside the application.</td>
+          <td><strong>Production-Ready Pro Code Application</strong><br><span style="font-size:12px;color:var(--gray-600);">Deployed to staging, with automated test suite and data migration scripts</span></td>
+        </tr>
+        <tr>
+          <td><strong>5. TRANSFER</strong></td>
+          <td>2 weeks</td>
+          <td>UAT facilitated with customer's business users. All UAT defects resolved. Full IP transfer to customer's Git repository. Knowledge transfer sessions with development team. CI/CD and observability handed over.</td>
+          <td><strong>IP Transfer Package:</strong> source code, docs, deployment runbook, OutSystems decommission checklist</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-size:18px;font-weight:700;color:var(--maroon);margin:32px 0 12px;">What Gets Better After SHIFT (Not Just Equivalent)</h3>
+    <table>
+      <thead>
+        <tr><th>Capability</th><th>Before SHIFT (OutSystems)</th><th>After SHIFT (Pro Code)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Source control</td><td>None. OML binary in OutSystems DB, no Git</td><td style="color:#2a7a2a;font-weight:500;">Git with branching, PRs, and full code review history</td></tr>
+        <tr><td>CI/CD</td><td>LifeTime manual deployments only</td><td style="color:#2a7a2a;font-weight:500;">Automated pipeline: build, test, deploy, rollback</td></tr>
+        <tr><td>Testing</td><td>No native test framework (community tools only)</td><td style="color:#2a7a2a;font-weight:500;">Jest / Flutter Test / pytest integrated in CI</td></tr>
+        <tr><td>Mobile rendering</td><td>Cordova WebView (memory leaks, slower, WebView limits)</td><td style="color:#2a7a2a;font-weight:500;">Flutter native (pixel-perfect, no memory leaks)</td></tr>
+        <tr><td>Authentication</td><td>OutSystems Users + LDAP / SAML via Forge only</td><td style="color:#2a7a2a;font-weight:500;">OAuth 2.0 / OIDC natively: Azure AD, Auth0, Okta</td></tr>
+        <tr><td>Developer hiring</td><td>OutSystems-certified specialists (scarce, expensive)</td><td style="color:#2a7a2a;font-weight:500;">Global React / Flutter / Angular talent pool</td></tr>
+        <tr><td>Data residency</td><td>OutSystems Cloud regions only (limited)</td><td style="color:#2a7a2a;font-weight:500;">Any cloud region globally (Azure, AWS, GCP)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ AI ENGINE -->
+<section id="ai-engine" class="bg-white">
+  <div class="container">
+    <div class="section-label">The AI Engine</div>
+    <h2 class="section-title">How the AI Captures a Complete OutSystems Application</h2>
+    <p class="section-intro">
+      Four AI agents work in parallel during SCAN and HARVEST to extract the complete application intelligence.
+      Each agent is specialised for a different layer of the OutSystems stack.
+      Their outputs converge into the technology-neutral knowledge layer, which drives all code generation in FORGE.
+    </p>
+
+    <div class="pipeline">
+
+      <!-- Stage 1: Source -->
+      <div class="pl-stage pl-src">
+        <div class="pl-header">
+          <div class="pl-badge">Input</div>
+          <div class="pl-title">Source Application</div>
+        </div>
+        <div class="pl-body">
+          <div class="pl-card">
+            <strong>Live OutSystems App</strong>
+            <span>O11 or ODC, any environment</span>
+          </div>
+          <div class="pl-card">
+            <strong>No source code required</strong>
+            <span>Agents work from the running application, same as a user would</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connector 1 -->
+      <div class="pl-conn">
+        <div class="pl-conn-arrow"></div>
+        <span class="pl-conn-label">SCAN</span>
+      </div>
+
+      <!-- Stage 2: AI Agents -->
+      <div class="pl-stage pl-agt">
+        <div class="pl-header">
+          <div class="pl-badge">Extraction</div>
+          <div class="pl-title">AI Agents</div>
+        </div>
+        <div class="pl-body">
+          <div class="pl-card">
+            <strong>Browser Agent</strong>
+            <span>Screens, layouts, navigation, validations, role access</span>
+          </div>
+          <div class="pl-card">
+            <strong>Data Agent</strong>
+            <span>Entities, attributes, relationships, aggregates, static entities</span>
+          </div>
+          <div class="pl-card">
+            <strong>Logic Agent</strong>
+            <span>Server Actions, Client Actions, Timers, BPT processes</span>
+          </div>
+          <div class="pl-card">
+            <strong>Integration Agent</strong>
+            <span>REST, SOAP, external DBs, Forge components, extensions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connector 2 -->
+      <div class="pl-conn">
+        <div class="pl-conn-arrow"></div>
+        <span class="pl-conn-label">HARVEST</span>
+      </div>
+
+      <!-- Stage 3: Knowledge Layer -->
+      <div class="pl-stage pl-kn">
+        <div class="pl-header">
+          <div class="pl-badge">Knowledge Layer</div>
+          <div class="pl-title">Tech-Neutral Artifacts</div>
+        </div>
+        <div class="pl-body">
+          <div class="pl-card">
+            <strong>PRD</strong>
+            <span>Every screen, workflow, rule, and interaction (stack agnostic)</span>
+          </div>
+          <div class="pl-card">
+            <strong>Data Model + ERD</strong>
+            <span>Full entity model with types, relationships, migration scripts</span>
+          </div>
+          <div class="pl-card">
+            <strong>Design System Spec</strong>
+            <span>Colors, fonts, spacing, components, responsive breakpoints</span>
+          </div>
+          <div class="pl-card">
+            <strong>API Contracts</strong>
+            <span>All REST/SOAP interfaces, auth specs, integration definitions</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connector 3 -->
+      <div class="pl-conn">
+        <div class="pl-conn-arrow"></div>
+        <span class="pl-conn-label">FORGE</span>
+      </div>
+
+      <!-- Stage 4: Code Generation -->
+      <div class="pl-stage pl-cg">
+        <div class="pl-header">
+          <div class="pl-badge">Output</div>
+          <div class="pl-title">Code Generation</div>
+        </div>
+        <div class="pl-body">
+          <div class="pl-card">
+            <strong>Frontend Generator</strong>
+            <span>React / Angular / Flutter (customer's chosen stack)</span>
+          </div>
+          <div class="pl-card">
+            <strong>Backend Generator</strong>
+            <span>NestJS / ASP.NET Core / Spring Boot per customer choice</span>
+          </div>
+          <div class="pl-card">
+            <strong>Data Migration Scripts</strong>
+            <span>OutSystems schema to target DB, tested against customer data</span>
+          </div>
+          <div class="pl-card" style="border-color:#FF9408;background:#fff8f0;">
+            <strong>Customer Git Repository</strong>
+            <span>100% owned source code on handover day</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">What SHIFT Captures: Complete Coverage</div>
+      <p>Every OutSystems artifact is accounted for: screens, entities, server actions, client actions, service actions, aggregates, timers, BPT processes, REST consumers, REST producers, SOAP services, extensions, Forge components, site properties, UI themes, role definitions, and offline sync logic. The Application Inventory Report at the end of Phase 1 gives customers a complete map of their own application, which many see documented fully for the first time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COMPONENT MAPPING -->
+<section id="mapping" class="bg-beige">
+  <div class="container">
+    <div class="section-label">Technical Credibility</div>
+    <h2 class="section-title">OutSystems to Pro Code: Complete Component Map</h2>
+    <p class="section-intro">
+      For CTOs and technical buyers, the question is always: "Have you accounted for everything?" This table answers it.
+      Every category of OutSystems component has a direct pro code equivalent. Nothing is lost. The target is better on every dimension that matters to engineering teams.
+    </p>
+
+    <!-- stat bar -->
+    <div class="comp-map-stats">
+      <div class="comp-map-stat">
+        <span class="comp-map-stat-num">26</span>
+        <span class="comp-map-stat-label">Components Mapped</span>
+      </div>
+      <div class="comp-map-stat">
+        <span class="comp-map-stat-num">9</span>
+        <span class="comp-map-stat-label">Categories Covered</span>
+      </div>
+      <div class="comp-map-stat">
+        <span class="comp-map-stat-num">0</span>
+        <span class="comp-map-stat-label">Capability Gaps</span>
+      </div>
+      <div class="comp-map-stat">
+        <span class="comp-map-stat-num">100%</span>
+        <span class="comp-map-stat-label">IP Transferred to Customer</span>
+      </div>
+    </div>
+
+    <!-- category cards -->
+    <div class="comp-map-grid">
+
+      <!-- DEV TOOLS -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#1a3a5c;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <span class="comp-cat-name">Dev Tools</span>
+          <span class="comp-cat-count">3 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">Service Studio</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">VS Code / JetBrains (WebStorm, Rider, IntelliJ)</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">OML binary</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Git with branching, PR reviews, commit history, and code ownership</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Forge Marketplace</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">npm / pub.dev / NuGet: far larger libraries, automated vulnerability scanning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DELIVERY & OPS -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#94122C;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+          <span class="comp-cat-name">Delivery &amp; Ops</span>
+          <span class="comp-cat-count">2 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">LifeTime</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Azure DevOps / GitHub Actions / GitLab CI: automated, auditable, version-controlled</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Service Center</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Datadog / App Insights / Grafana + ELK: real-time alerts, custom dashboards</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ARCHITECTURE -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#1e5c3e;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="comp-cat-name">Architecture</span>
+          <span class="comp-cat-count">3 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">Reactive Web App</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">React SPA / Angular SPA: OS Reactive is React-based, direct architectural equivalent</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Traditional Web App</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">React / Angular with optional SSR (Next.js): UI redesigned, logic migrates cleanly</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Service Module</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">REST API: NestJS / Express / ASP.NET Core / FastAPI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DATA LAYER -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#276749;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4.03 3-9 3S3 13.66 3 12"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/></svg>
+          <span class="comp-cat-name">Data Layer</span>
+          <span class="comp-cat-count">3 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">Entity</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Database table (PostgreSQL / SQL Server / MySQL): full schema preserved</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Static Entity</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Enum + optional lookup table in target DB</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Aggregate</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">ORM query (Prisma / TypeORM / EF Core) as a repository method</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUSINESS LOGIC -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#5b2182;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span class="comp-cat-name">Business Logic</span>
+          <span class="comp-cat-count">3 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">Server Action</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Service method / Controller action / API handler in chosen backend</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Client Action</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">React event handler / Angular component method / Flutter widget callback</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Timer</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Azure Functions Timer / AWS Lambda scheduled / Kubernetes CronJob</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WORKFLOWS -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#b45309;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span class="comp-cat-name">Workflows</span>
+          <span class="comp-cat-count">2 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">BPT Process (simple)</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Custom state machine: DB-backed state and transition table. No engine cost.</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">BPT Process (complex)</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Temporal.io / Azure Durable Functions: long-running, parallel, human-task workflows</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTEGRATIONS -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#1e40af;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span class="comp-cat-name">Integrations</span>
+          <span class="comp-cat-count">4 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">REST Consumer</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Axios / Fetch / HttpClient / RestTemplate: URL, headers, auth preserved</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">REST Producer</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">NestJS / ASP.NET Core / FastAPI endpoint: API contract preserved for consumers</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">SOAP Consumer</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">node-soap / SoapCore / JAX-WS: WSDL imported, same interface</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Extension (.NET/Java)</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Already in standard language, absorbed directly into pro code backend</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#0e7490;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"/></svg>
+          <span class="comp-cat-name">Mobile</span>
+          <span class="comp-cat-count">4 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">Cordova / MABS</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Flutter native / React Native: true native replaces WebView hybrid</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">OfflineFlow screen</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Offline-first architecture: Flutter Drift / WatermelonDB</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Camera plugin</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Flutter image_picker / react-native-camera</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Push notifications</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Firebase Messaging: firebase_messaging / @react-native-firebase</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUTH & CONFIG -->
+      <div class="comp-card">
+        <div class="comp-card-hdr" style="background:#374151;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="comp-cat-name">Auth &amp; Config</span>
+          <span class="comp-cat-count">2 items</span>
+        </div>
+        <div class="comp-card-body">
+          <div class="comp-row">
+            <span class="comp-os">OutSystems Users</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Auth0 / Azure AD B2C / Keycloak: MFA, passwordless, social login, full compliance</span>
+          </div>
+          <div class="comp-row">
+            <span class="comp-os">Site Property</span>
+            <span class="comp-arr">&#8594;</span>
+            <span class="comp-pc">Environment variable / Azure Key Vault / AWS Secrets Manager</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end comp-map-grid -->
+  </div>
+</section>
+
+<!-- ============================================================ TIERS -->
+<section id="tiers" class="bg-white">
+  <div class="container">
+    <div class="section-label">Service Tiers</div>
+    <h2 class="section-title">Four Tiers. Fixed Price. Milestone-Based Payments.</h2>
+    <p class="section-intro">
+      Tier selection is confirmed after the Application Inventory engagement. Customers experiencing years of unpredictable licensing value cost certainty.
+      SHIFT is always fixed price. Payment is milestone-based: 30% at contract signing, 30% at PRD approval, 30% at UAT acceptance, 10% at final IP handover.
+    </p>
+
+    <div class="tier-grid">
+      <div class="tier-card">
+        <div class="tier-name">SHIFT Starter</div>
+        <div class="tier-price">$25K - $50K</div>
+        <div class="tier-timeline">6 to 8 weeks</div>
+        <div class="tier-profile">Single module. Up to 10 screens. Simple CRUD logic. No complex workflows or integrations.</div>
+        <ul>
+          <li>1 OutSystems application</li>
+          <li>Up to 10 screens</li>
+          <li>No BPT workflows</li>
+          <li>0 to 2 integrations</li>
+          <li>Full IP transfer</li>
+        </ul>
+      </div>
+      <div class="tier-card featured">
+        <div class="tier-name">SHIFT Standard</div>
+        <div class="tier-price">$75K - $150K</div>
+        <div class="tier-timeline">10 to 16 weeks</div>
+        <div class="tier-profile">1 to 3 modules. 10 to 50 screens. Moderate business logic. 1 to 3 integrations. No BPT.</div>
+        <ul>
+          <li>1 to 3 OutSystems modules</li>
+          <li>10 to 50 screens</li>
+          <li>Moderate business logic</li>
+          <li>1 to 3 integrations</li>
+          <li>Full IP transfer + knowledge transfer</li>
+        </ul>
+      </div>
+      <div class="tier-card">
+        <div class="tier-name">SHIFT Enterprise</div>
+        <div class="tier-price">$200K - $400K</div>
+        <div class="tier-timeline">18 to 28 weeks</div>
+        <div class="tier-profile">Complex application. 50+ screens. Deep business logic. BPT workflows. 5+ integrations. Multi-role. Mobile.</div>
+        <ul>
+          <li>Complex single application</li>
+          <li>50+ screens</li>
+          <li>BPT workflow migration</li>
+          <li>5+ integrations</li>
+          <li>Mobile + web</li>
+          <li>Full IP transfer + extended knowledge transfer</li>
+        </ul>
+      </div>
+      <div class="tier-card">
+        <div class="tier-name">SHIFT Portfolio</div>
+        <div class="tier-price">$400K+</div>
+        <div class="tier-timeline">6 to 18 months (phased)</div>
+        <div class="tier-profile">Multiple OutSystems applications. Enterprise-wide OutSystems exit program across departments or business units.</div>
+        <ul>
+          <li>Multiple applications</li>
+          <li>Phased delivery roadmap</li>
+          <li>Dedicated team</li>
+          <li>Program governance layer</li>
+          <li>Full enterprise IP transfer</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry-product">
+      <div style="flex:1;">
+        <div style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,148,8,0.18);border:1px solid rgba(255,148,8,0.45);border-radius:20px;padding:4px 13px;margin-bottom:12px;">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--orange);display:inline-block;"></span>
+          <span style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);">Invite Only</span>
+        </div>
+        <h3>SHIFT Red Carpet Assessment</h3>
+        <p>Before committing to a full SHIFT engagement, Damco extends a standalone 2-week Red Carpet Assessment to selected prospects. AI agents traverse the live OutSystems application and produce a complete Application Inventory Report: screen count, complexity ratings, estimated SHIFT investment, and risk flags. You leave the session knowing exactly what migration would look like, what it would cost, and what you would save. The assessment fee is fully credited toward your SHIFT engagement if you proceed.</p>
+        <p style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:10px;line-height:1.5;">Access is by invitation. We extend the Red Carpet Assessment only after a brief qualification conversation to confirm it is the right fit. If you believe your organisation qualifies, you can request a conversation and we will review.</p>
+        <a href="mailto:manishg4@damcogroup.com?subject=SHIFT Red Carpet Assessment - Request an Invitation" class="btn-primary" style="display:inline-block;margin-top:16px;font-size:13px;padding:10px 22px;">Request an Invitation</a>
+      </div>
+      <div class="entry-details">
+        <div class="entry-price">$5K</div>
+        <div class="entry-meta">2 weeks &nbsp;|&nbsp; Fixed price</div>
+        <div style="margin-top:14px;background:rgba(255,255,255,0.12);border-radius:8px;padding:12px 14px;text-align:left;">
+          <div style="font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:6px;">Effectively Free</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.85);line-height:1.55;">The full assessment fee is credited to the SHIFT engagement. A customer who proceeds pays nothing extra for the assessment; it rolls into the project cost.</div>
+        </div>
+        <div style="margin-top:10px;background:rgba(255,255,255,0.07);border-radius:8px;padding:10px 14px;text-align:left;">
+          <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.55;">If they do not proceed: they walk away with a complete application blueprint, cost model, and risk assessment for $5K, still the best $5K an OutSystems customer can spend before a renewal.</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:700;color:var(--maroon);margin:40px 0 16px;">Damco's Commitments in Every Engagement</h3>
+    <table>
+      <thead><tr><th>Commitment</th><th>Standard</th></tr></thead>
+      <tbody>
+        <tr><td>Feature parity</td><td>100% of PRD-specified features delivered. UAT sign-off is the acceptance gate.</td></tr>
+        <tr><td>Fixed price</td><td>No scope creep beyond signed PRD. Changes go through formal change order.</td></tr>
+        <tr><td>IP ownership</td><td>100% source code in customer's Git repository on handover day. No Damco lock-in.</td></tr>
+        <tr><td>Delivery speed</td><td>3x faster than traditional modernization, enabled by AI-assisted development.</td></tr>
+        <tr><td>Code quality</td><td>SonarQube quality gate passed (A-grade on maintainability, reliability, and security).</td></tr>
+        <tr><td>License exit readiness</td><td>OutSystems decommission checklist provided. License can be cancelled post-hypercare.</td></tr>
+        <tr><td>Hypercare</td><td>30-day post-TRANSFER support window included. Any PRD-specified defect found in production is resolved at no cost within this period. SLA: critical defects within 48 hours.</td></tr>
+        <tr><td>Delivery risk and rework</td><td>If a PRD-specified feature is not delivered correctly at UAT, Damco resolves it at no additional cost. <strong>Fixed price exclusions:</strong> new features not present in the OutSystems application; third-party systems not currently integrated with the OS app; compliance certifications the customer does not already hold. Extension (.NET/Java) source code access is a contractual prerequisite; applications with inaccessible extension code require assessment before pricing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================ ROI CALCULATOR -->
+<section id="roi-calculator" class="bg-beige">
+  <div class="container">
+    <div class="section-label">Business Case</div>
+    <h2 class="section-title">ROI Calculator</h2>
+    <p class="section-intro">
+      Enter the customer's annual OutSystems license cost and number of applications.
+      The calculator estimates the SHIFT investment range, the break-even timeline, and the cumulative savings over 3 and 5 years.
+    </p>
+
+    <div class="roi-wrap">
+      <div class="roi-inputs">
+        <div class="input-group">
+          <label for="licenseCost">Annual OutSystems License Cost</label>
+          <div class="input-prefix">
+            <span class="dollar-sign">$</span>
+            <input type="number" id="licenseCost" placeholder="Enter annual amount" min="10000" step="5000" oninput="calcROI()">
+          </div>
+          <div class="hint">Type the full number, e.g. 150000 for $150,000 per year</div>
+        </div>
+        <div class="input-group">
+          <label for="appCount">Number of OutSystems Applications</label>
+          <select id="appCount" onchange="calcROI()">
+            <option value="1">1 application</option>
+            <option value="2">2 applications</option>
+            <option value="3">3 applications</option>
+            <option value="4">4 applications</option>
+            <option value="5">5 applications</option>
+            <option value="7">6 to 10 applications</option>
+            <option value="12">More than 10 applications</option>
+          </select>
+          <div class="hint">Used to determine the recommended SHIFT service tier</div>
+        </div>
+      </div>
+
+      <div id="roiPlaceholder" class="roi-placeholder">
+        Enter your OutSystems license cost above to see the ROI calculation.
+      </div>
+
+      <div id="roiResults" class="roi-results-panel">
+        <div id="roiTierBadge" class="roi-tier-badge"></div>
+        <div style="color:#fff;font-size:14px;color:rgba(255,255,255,0.75);margin-bottom:4px;">Recommended tier based on your application count</div>
+        <div id="roiInvestmentRange" style="font-size:22px;font-weight:800;color:#fff;margin-bottom:20px;"></div>
+        <div class="roi-metrics">
+          <div class="roi-metric">
+            <span id="roiAnnualSaving" class="val accent"></span>
+            <div class="lbl">Annual license saving<br>after SHIFT (every year)</div>
+          </div>
+          <div class="roi-metric">
+            <span id="roiBreakEven" class="val accent"></span>
+            <div class="lbl">Break-even point<br>from engagement start</div>
+          </div>
+          <div class="roi-metric">
+            <span id="roiInvestment" class="val"></span>
+            <div class="lbl">Estimated SHIFT<br>investment (mid-range)</div>
+          </div>
+          <div class="roi-metric">
+            <span id="roi3yr" class="val accent"></span>
+            <div class="lbl">3-year net saving<br>after SHIFT investment</div>
+          </div>
+          <div class="roi-metric">
+            <span id="roi5yr" class="val accent"></span>
+            <div class="lbl">5-year net saving<br>after SHIFT investment</div>
+          </div>
+          <div class="roi-metric">
+            <span id="roi10yr" class="val accent"></span>
+            <div class="lbl">10-year license cost<br>avoided (compound saving)</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;font-size:12px;color:rgba(255,255,255,0.5);">
+          Calculation assumes: license cost eliminated on SHIFT completion; no license escalation modeled (actual savings typically higher due to annual price increases).
+          Investment shown is mid-range estimate. Confirmed investment requires Application Inventory engagement.
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:32px;">
+      <div class="callout-title">The Second-Order ROI Conversation</div>
+      <p>The numbers above assume a flat license cost. The real savings are higher. Ask the customer: "In the last 12 months, how many new features did you ship? How many new users did you onboard? What did your OutSystems license do?" If the license grew, the calculation should use the projected 3-year license cost, not the current year cost. A customer paying $100K today and growing 20% per year is paying $173K by year 3. Their 5-year license spend is not $500K. It is closer to $745K. That changes the break-even month and the net saving materially.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ GO-TO-MARKET -->
+<!-- ============================================================ COST REALITY -->
+<section id="cost-reality" class="bg-beige">
+  <div class="container">
+    <div class="section-label">Cost Reality Check</div>
+    <h2 class="section-title">The Same Application: What It Costs to Rent vs. Own</h2>
+    <p class="section-intro">
+      One application. The same number of users. The same security requirements. The same high availability.
+      Two different pricing models. Below is the comparison your CFO needs to see.
+    </p>
+
+    <!-- Scenario definition -->
+    <div class="scenario-card">
+      <h4>Application Being Compared</h4>
+      <div class="scenario-specs">
+        <div class="scenario-spec">
+          <strong>Loan Origination System</strong>
+          <span>Application type (example)</span>
+        </div>
+        <div class="scenario-spec">
+          <strong>300 Application Objects</strong>
+          <span>Medium-to-high complexity in OutSystems terms</span>
+        </div>
+        <div class="scenario-spec">
+          <strong>5,000 Users</strong>
+          <span>500 internal employees + 4,500 customers</span>
+        </div>
+        <div class="scenario-spec">
+          <strong>Full Production Setup</strong>
+          <span>High availability, enterprise security, monitoring</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Side-by-side comparison -->
+    <div class="cost-grid">
+
+      <!-- OutSystems column -->
+      <div class="cost-col cost-os">
+        <div class="cost-col-header">
+          <div class="cost-label">Renting the Platform</div>
+          <div class="cost-system">OutSystems O11 Cloud</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Platform subscription
+            <span class="cost-row-sub">Annual fee: paid regardless of usage or users</span>
+          </div>
+          <div class="cost-row-amt">$25,200</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Application capacity licence (300 AOs)
+            <span class="cost-row-sub">You pay for the size of your application. Two capacity packs at tier 1-2 pricing.</span>
+          </div>
+          <div class="cost-row-amt">$35,100</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Staff login licences: 500 employees
+            <span class="cost-row-sub">Named user licensing. Every employee who logs in is a billable user.</span>
+          </div>
+          <div class="cost-row-amt">$29,500</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Sentry: security protection module
+            <span class="cost-row-sub">Required for enterprise security standards. Priced as an add-on that scales with your AO tier.</span>
+          </div>
+          <div class="cost-row-amt">$63,000</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            High Availability: redundant setup
+            <span class="cost-row-sub">Failover and uptime guarantee. A separate paid add-on that also scales with AO tier.</span>
+          </div>
+          <div class="cost-row-amt">$90,000</div>
+        </div>
+        <div class="cost-total-row">
+          <span>Annual licence cost</span>
+          <span>$242,800</span>
+        </div>
+      </div>
+
+      <!-- VS separator -->
+      <div class="cost-vs-col">vs</div>
+
+      <!-- Pro Code column -->
+      <div class="cost-col cost-pc">
+        <div class="cost-col-header">
+          <div class="cost-label">Owning the Application</div>
+          <div class="cost-system">Pro Code on Cloud</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Application servers: 2 instances running in parallel (HA)
+            <span class="cost-row-sub">8 vCPU / 32GB RAM per server. Appropriate for 500 concurrent users with complex business logic. On-demand pricing, no commitment required.</span>
+          </div>
+          <div class="cost-row-amt">$6,700</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Managed database: Multi-AZ with automatic failover
+            <span class="cost-row-sub">Memory-optimised relational database (4 vCPU / 32GB), redundant standby, 300GB storage, automated backups. HA is standard, not a paid add-on.</span>
+          </div>
+          <div class="cost-row-amt">$7,200</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Document and file storage
+            <span class="cost-row-sub">Object storage for loan applications, identity documents, PDFs, and signed agreements. 1TB capacity. Access by the application, not billed per user download.</span>
+          </div>
+          <div class="cost-row-amt">$1,000</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Load balancer + content delivery network
+            <span class="cost-row-sub">Routes users to healthy servers automatically. Accelerates static assets globally. Costs scale with actual traffic, not application size.</span>
+          </div>
+          <div class="cost-row-amt">$1,800</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            WAF: Web Application Firewall
+            <span class="cost-row-sub">OWASP managed rule set, DDoS protection, rate limiting. Priced per million requests processed, not per application, not per AO tier.</span>
+          </div>
+          <div class="cost-row-amt">$1,500</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Monitoring, performance, and alerting
+            <span class="cost-row-sub">Full observability: application metrics, log aggregation, uptime checks, response time tracking, and on-call alerts. Industry-standard monitoring stack.</span>
+          </div>
+          <div class="cost-row-amt">$3,500</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Network: NAT Gateway and data transfer
+            <span class="cost-row-sub">Private subnet architecture (security requirement for financial applications). NAT Gateway for outbound connectivity, inter-zone transfer costs.</span>
+          </div>
+          <div class="cost-row-amt">$2,200</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Cache layer: session and query cache
+            <span class="cost-row-sub">In-memory Redis cache for user sessions, frequently-accessed data, and performance optimisation.</span>
+          </div>
+          <div class="cost-row-amt">$1,500</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Security and compliance services
+            <span class="cost-row-sub">Threat detection, audit trail logging, key management, secrets management. Required for financial application compliance. Usage-based, not application-size-based.</span>
+          </div>
+          <div class="cost-row-amt">$2,600</div>
+        </div>
+        <div class="cost-row">
+          <div class="cost-row-label">
+            Staging + development environments
+            <span class="cost-row-sub">Separate non-production environments for testing and development. Smaller instances, no HA. Included here because OutSystems includes non-production environments in its licence.</span>
+          </div>
+          <div class="cost-row-amt">$10,000</div>
+        </div>
+        <div class="cost-row cost-zero-row">
+          <div class="cost-row-label">
+            User licensing: 5,000 users
+            <span class="cost-row-sub">Cloud infrastructure has no per-user application licensing model. 5,000 or 50,000 users costs the same infrastructure. Only compute scales when load increases.</span>
+          </div>
+          <div class="cost-row-amt" style="color:#1a5c1a;">$0</div>
+        </div>
+        <div class="cost-total-row">
+          <span>Annual infrastructure cost</span>
+          <span>$38,000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key insight -->
+    <div style="background:#fff;border-left:4px solid var(--maroon);border-radius:0 8px 8px 0;padding:16px 22px;margin-bottom:24px;">
+      <strong style="color:var(--maroon);">Why the gap is still this wide:</strong>
+      <span style="font-size:14px;color:var(--gray-700);line-height:1.6;"> The cloud total above is an honest, fully-loaded estimate, including staging, dev environments, security compliance services, and monitoring. Even at $38,000/year, cloud infrastructure is priced on actual usage: compute seconds, storage gigabytes, requests processed. OutSystems adds a licence layer on top of infrastructure for every capability: security, availability, user access, and application capacity. That licence model is what makes a $38K cloud bill look like $242K.</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="cost-stat-grid">
+      <div class="cost-stat">
+        <div class="cost-stat-num">$205K</div>
+        <div class="cost-stat-lbl">Saved every year after migration<br><span style="font-size:11px;opacity:0.7;">$242,800 vs $38,000 (same app, same users, full setup)</span></div>
+      </div>
+      <div class="cost-stat">
+        <div class="cost-stat-num">~8 mo</div>
+        <div class="cost-stat-lbl">Break-even on SHIFT investment<br><span style="font-size:11px;opacity:0.7;">$125K migration ÷ $205K annual saving × 12</span></div>
+      </div>
+      <div class="cost-stat">
+        <div class="cost-stat-num">~$900K</div>
+        <div class="cost-stat-lbl">5-year net saving<br><span style="font-size:11px;opacity:0.7;">$1,214,000 vs $315,000 total 5-year cost</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:12px;color:var(--gray-500);margin-top:20px;line-height:1.7;border-top:1px solid var(--gray-200);padding-top:16px;">
+      <strong>Sources and methodology:</strong> OutSystems figures verified from OutSystems Unified Pricing Calculator, April 2026: platform $25,200; AO packs $20,500 (first 150) + $14,600 (151-300); user licensing at verified per-user rate; Sentry and High Availability estimated from published add-on ranges ($31,600-$173,200 and $61,400-$313,600 across four AO tiers). Cloud infrastructure costs based on 2025 on-demand market rates, no reserved-instance discounts applied. Instance sizing: 8 vCPU / 32GB for app servers (m6i.2xlarge equivalent), memory-optimised Multi-AZ database (r6g.xlarge equivalent). Staging and dev environments included at 40% of production cost to match OutSystems' inclusive non-production environments. Cloud provider not specified; rates are consistent across major cloud providers within ±10%. 5-year comparison: OutSystems $242,800 × 5 = $1,214,000. Pro code $38,000 × 5 + $125,000 SHIFT = $315,000. Net 5-year saving: $899,000. No OutSystems licence escalation modelled (typically 8-15% annually, which further widens the gap each year).
+    </p>
+  </div>
+</section>
+
+<section id="gtm" class="bg-navy">
+  <div class="container">
+    <div class="section-label">Go-to-Market</div>
+    <h2 class="section-title">Three Channels to First Revenue</h2>
+    <p class="section-intro">
+      SHIFT is a first-mover product in a defined, reachable market. The go-to-market prioritizes warm relationships and proven proof points before investing in cold outreach.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:40px;">
+      <div class="gtm-card">
+        <div class="gtm-num">01</div>
+        <h3>Damco's OutSystems Network</h3>
+        <p>As an OutSystems partner, Damco has direct visibility into customer relationships and renewal discussions. The first 10 SHIFT deals come from customers Damco already knows.</p>
+        <ul>
+          <li>Map all O11 customers with upcoming renewals</li>
+          <li>Warm outreach: "Given your renewal is approaching, we have a modernization service designed for exactly this decision."</li>
+          <li>Entry offer: SHIFT Red Carpet Assessment (invite-only), creates qualified pipeline and generates the first anonymized case studies</li>
+          <li>Target: 3 engagements in Year 1 from existing network</li>
+        </ul>
+      </div>
+      <div class="gtm-card">
+        <div class="gtm-num">02</div>
+        <h3>Thought Leadership (Inbound)</h3>
+        <p>Manish's LinkedIn presence and Damco content marketing create inbound demand from CTOs researching their options.</p>
+        <ul>
+          <li>LinkedIn series: "What I learned migrating an OutSystems application to Flutter using AI" (first-person practitioner perspective)</li>
+          <li>White paper: "The True Cost of OutSystems and the Exit Strategy You Did Not Know Existed"</li>
+          <li>Technical blog: "How AI captures an entire OutSystems application in 2 weeks" (methodology for CTOs)</li>
+          <li>Anonymized case study: enterprise application migrated from OutSystems 11 to Flutter + .NET Core, published once client permission confirmed</li>
+        </ul>
+      </div>
+      <div class="gtm-card">
+        <div class="gtm-num">03</div>
+        <h3>Trigger-Based Outreach</h3>
+        <p>Target companies that are publicly signaling OutSystems frustration through job postings, reviews, and leadership changes.</p>
+        <ul>
+          <li><strong>LinkedIn Jobs:</strong> Companies posting for "OutSystems Developer" are dependent and struggling to hire</li>
+          <li><strong>G2 reviews:</strong> Reviewers mentioning pricing frustration are active evaluation candidates</li>
+          <li><strong>CTO appointments:</strong> New technical leadership audits vendor lock-in as a first-quarter priority</li>
+          <li><strong>PE acquisitions:</strong> New investors see recurring $100K+ licensing as an immediate EBITDA opportunity</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="font-size:20px;font-weight:700;color:#fff;margin-bottom:16px;">Revenue Potential</h3>
+    <p style="font-size:15px;color:rgba(255,255,255,0.7);margin-bottom:24px;line-height:1.7;">
+      Based on a realistic pipeline build and 3-month sales cycle. Average deal: $120K (Standard tier). Margin: 35-45%. Every deal generates a case study that compounds inbound demand.
+    </p>
+
+    <div class="revenue-grid">
+      <div class="rev-box">
+        <div class="rev-year">Year 1</div>
+        <div class="rev-amount">$360K</div>
+        <div class="rev-detail">3 engagements at avg $120K<br>Focus: network relationships + Red Carpet pipeline<br>Margin: ~$130K</div>
+      </div>
+      <div class="rev-box">
+        <div class="rev-year">Year 2</div>
+        <div class="rev-amount">$900K</div>
+        <div class="rev-detail">6 to 8 engagements<br>Inbound + referrals from Year 1 case studies<br>Margin: ~$350K</div>
+      </div>
+      <div class="rev-box">
+        <div class="rev-year">Year 3</div>
+        <div class="rev-amount">$2M+</div>
+        <div class="rev-detail">12 to 15 engagements including Portfolio tier<br>Established thought leadership + partner channel<br>Margin: ~$800K</div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;background:rgba(255,255,255,0.06);border-radius:10px;padding:24px 28px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;">Competitive Position</div>
+      <table style="font-size:13px;">
+        <thead><tr><th>Competitor</th><th>What They Offer</th><th>Why SHIFT Wins</th></tr></thead>
+        <tbody>
+          <tr><td>The Orange Force</td><td>OS to Mendix migration</td><td>Mendix is still low-code, still vendor dependency, still scarce talent. SHIFT delivers pro code.</td></tr>
+          <tr><td>OutSystems Professional Services</td><td>O11 to ODC migration</td><td>Does not solve lock-in. Keeps the customer paying. SHIFT ends the license permanently.</td></tr>
+          <tr><td>Boutique dev shops</td><td>Manual rebuild from scratch</td><td>Start from a blank page. SHIFT starts from a complete PRD generated in 2 weeks by AI, not 6 months by analysts.</td></tr>
+          <tr><td>Large SIs (Accenture, Wipro)</td><td>Custom modernization programs</td><td>Generalist teams, 2-year timelines, 10+ person engagements. SHIFT is specialist, AI-first, and 3x faster.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:28px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:24px 28px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:12px;">Why Damco Has the Right to Sell This</div>
+      <p style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.75;margin-bottom:10px;">
+        SHIFT is not a theoretical offering. It is built on platform depth that Damco has developed over years of OutSystems delivery. Our team includes OutSystems Champions: practitioners who have shipped production applications across insurance, financial services, logistics, and healthcare. We have built and maintained O11 applications across the full stack: platform governance via LifeTime, CI/CD pipeline design, mobile apps on MABS, BPT workflow architecture, data layer design, REST and SOAP integrations, and extension development in .NET.
+      </p>
+      <p style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.75;">
+        This is not a team that learned OutSystems from documentation. We know where the platform's limits are, where customizations break, and where migration risk concentrates. That depth is what makes the AI agents useful: they are built and supervised by engineers who know exactly what to look for.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ OBJECTION HANDLER -->
+<section id="objections" class="bg-beige">
+  <div class="container">
+    <div class="section-label">Sales Toolkit</div>
+    <h2 class="section-title">Objection Handler: Six Objections, Six Responses</h2>
+    <p class="section-intro">
+      The six objections a sales rep will hear in every qualified SHIFT conversation. Read each response before the first call.
+      The goal is not to overcome the objection. It is to show the prospect that we have already thought through it.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:16px;">
+
+      <div style="background:#fff;border-radius:10px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="background:var(--maroon);color:#fff;padding:12px 20px;font-size:13px;font-weight:700;">1. &nbsp;"How do I know AI can actually capture my entire application?"</div>
+        <div style="padding:16px 20px;font-size:14px;color:var(--gray-700);line-height:1.75;">The AI works from the live application, the same way a power user would. It traverses every screen, every navigation path, every accessible form, and every API response. At the end of SCAN, we give you a screen-by-screen inventory report before you commit to anything further. You get a complete map of what was captured, what is in scope, and what is flagged. If there is anything the agents could not reach (restricted admin environments, inaccessible screens), it is in that report, not discovered at UAT.</div>
+      </div>
+
+      <div style="background:#fff;border-radius:10px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="background:var(--navy);color:#fff;padding:12px 20px;font-size:13px;font-weight:700;">2. &nbsp;"What about our custom extensions and server-side logic?"</div>
+        <div style="padding:16px 20px;font-size:14px;color:var(--gray-700);line-height:1.75;">OutSystems extensions (.NET or Java) are not hidden from us. They are already written in a standard language. During SCAN, our agents identify all extension dependencies. If extension source code is accessible, it is reviewed directly. If not, access to that code is a contractual prerequisite for engagement pricing. We do not price a fixed-price engagement without seeing what custom logic exists. This is a discovery gate, not a delivery risk.</div>
+      </div>
+
+      <div style="background:#fff;border-radius:10px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="background:#276749;color:#fff;padding:12px 20px;font-size:13px;font-weight:700;">3. &nbsp;"We already have OutSystems developers. Why would we migrate?"</div>
+        <div style="padding:16px 20px;font-size:14px;color:var(--gray-700);line-height:1.75;">Your OutSystems developers are the rarest part of your technology team right now. Post-SHIFT, those same people become React, Flutter, or .NET developers: a skill set that is globally hireable, available on every job board, and 30 to 40% cheaper to replace than an OutSystems-certified specialist. You are not losing expertise. You are translating it into a more liquid and durable form. And your team's deep knowledge of the application's business logic is exactly what makes the TRANSFER phase effective.</div>
+      </div>
+
+      <div style="background:#fff;border-radius:10px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="background:#5b2182;color:#fff;padding:12px 20px;font-size:13px;font-weight:700;">4. &nbsp;"Can we keep OutSystems running while you build the new version?"</div>
+        <div style="padding:16px 20px;font-size:14px;color:var(--gray-700);line-height:1.75;">Yes, and that is the default. SHIFT is executed against a read-only snapshot or non-production environment. The OutSystems application stays live throughout the entire engagement. The customer decommissions OutSystems only after UAT sign-off, a parallel-running period, and the 30-day hypercare window closes. There is no forced cutover. The switch happens on the customer's timeline, with the OutSystems environment as a live fallback until the customer is confident.</div>
+      </div>
+
+      <div style="background:#fff;border-radius:10px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="background:#b45309;color:#fff;padding:12px 20px;font-size:13px;font-weight:700;">5. &nbsp;"What happens if the migration fails or UAT cannot be signed off?"</div>
+        <div style="padding:16px 20px;font-size:14px;color:var(--gray-700);line-height:1.75;">UAT failure means a feature specified in the signed PRD was not delivered correctly. Damco resolves it at no cost within the 30-day hypercare window. If a feature genuinely cannot be reproduced as specified (which has not occurred), it becomes a formal change order: a new, separately priced scope item. UAT is not a cliff. It is a milestone gate. The engagement does not close until the customer's team signs off on every item in the PRD. Fixed price means fixed outcome, not fixed effort.</div>
+      </div>
+
+      <div style="background:#fff;border-radius:10px;border:1px solid var(--gray-200);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+        <div style="background:#374151;color:#fff;padding:12px 20px;font-size:13px;font-weight:700;">6. &nbsp;"Our renewal is in 3 months. We don't have time to migrate."</div>
+        <div style="padding:16px 20px;font-size:14px;color:var(--gray-700);line-height:1.75;">That is actually the best trigger. The Red Carpet Assessment takes 2 weeks. You come out of it with a fixed-price offer, a break-even calculation, a SHIFT timeline, and a complete picture of your application. That arms you for the renewal negotiation you were going to have anyway, even if you decide not to proceed with SHIFT immediately. Three months is enough time to understand your options. It is not enough time to make a blind renewal decision without knowing what the exit looks like.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ LEAD QUALIFICATION -->
+<section id="qualify" class="bg-white">
+  <div class="container">
+    <div class="section-label">Sales Toolkit</div>
+    <h2 class="section-title">Lead Qualification Matrix</h2>
+    <p class="section-intro">
+      Score any inbound or outbound lead against these signals before investing in a discovery call.
+      A score of 10 or above warrants a Red Carpet Assessment conversation. Below 6, monitor and nurture.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;">
+      <div>
+        <table>
+          <thead><tr><th>Signal</th><th style="width:80px;text-align:center;">Score</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Annual OutSystems license spend &gt; $75K</strong><br><span style="font-size:12px;color:var(--gray-600);">Ask directly or infer from AO count + Sentry/HA status</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--maroon);">+3</td></tr>
+            <tr><td><strong>License renewal within 9 months</strong><br><span style="font-size:12px;color:var(--gray-600);">Strongest timing signal. Renewal window = decision window.</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--maroon);">+3</td></tr>
+            <tr><td><strong>2 or more applications on OutSystems</strong><br><span style="font-size:12px;color:var(--gray-600);">Higher AO count, higher license cost, stronger exit ROI</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--maroon);">+2</td></tr>
+            <tr><td><strong>Sentry or High Availability enabled</strong><br><span style="font-size:12px;color:var(--gray-600);">Confirms enterprise setup; significantly increases annual bill</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--maroon);">+2</td></tr>
+            <tr><td><strong>CTO, CIO, or VP Engineering is decision maker</strong><br><span style="font-size:12px;color:var(--gray-600);">Budget authority + technical conviction needed to proceed</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--maroon);">+2</td></tr>
+            <tr><td><strong>New technical leadership (CTO/CIO &lt;12 months in role)</strong><br><span style="font-size:12px;color:var(--gray-600);">New leaders audit vendor lock-in in the first quarter</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--maroon);">+2</td></tr>
+            <tr><td><strong>PE or VC ownership with EBITDA mandate</strong><br><span style="font-size:12px;color:var(--gray-600);">Recurring $100K+ license is an immediate portfolio optimization target</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--maroon);">+2</td></tr>
+            <tr><td><strong>ISV losing deals due to OutSystems dependency</strong><br><span style="font-size:12px;color:var(--gray-600);">Enterprise prospects refusing to accept vendor lock-in in the product</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--maroon);">+2</td></tr>
+            <tr><td><strong>LinkedIn: active "OutSystems Developer" job posting</strong><br><span style="font-size:12px;color:var(--gray-600);">Signals dependency and hiring difficulty simultaneously</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--navy);">+1</td></tr>
+            <tr><td><strong>G2 / Gartner review mentioning pricing frustration</strong><br><span style="font-size:12px;color:var(--gray-600);">Reviewer is actively experiencing the pain point. Timing is immediate.</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--navy);">+1</td></tr>
+            <tr><td><strong>ODC migration proposal received from OutSystems</strong><br><span style="font-size:12px;color:var(--gray-600);">Prospect is already in an evaluation mode. SHIFT is the third option.</span></td><td style="text-align:center;font-weight:800;font-size:18px;color:var(--navy);">+1</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="background:var(--maroon);border-radius:10px;padding:24px;color:#fff;">
+          <div style="font-size:28px;font-weight:900;color:var(--orange);">10+ points</div>
+          <div style="font-size:14px;font-weight:700;margin:4px 0 10px;">Qualified: Invite to Red Carpet Assessment</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;">Multiple strong signals present. Initiate Red Carpet Assessment conversation. Confirm OutSystems usage before outreach if not already verified. This lead should be in active pipeline within 2 weeks.</div>
+        </div>
+        <div style="background:var(--navy);border-radius:10px;padding:24px;color:#fff;">
+          <div style="font-size:28px;font-weight:900;color:var(--orange);">6 to 9 points</div>
+          <div style="font-size:14px;font-weight:700;margin:4px 0 10px;">Nurture: 90-day follow-up cycle</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.6;">Signals are present but timing or budget authority is unclear. Add to thought leadership distribution (white paper, LinkedIn content). Re-score at 90 days or when a new trigger signal appears.</div>
+        </div>
+        <div style="background:var(--gray-200);border-radius:10px;padding:24px;color:var(--gray-800);">
+          <div style="font-size:28px;font-weight:900;color:var(--gray-600);">Below 6</div>
+          <div style="font-size:14px;font-weight:700;margin:4px 0 10px;">Not viable: monitor only</div>
+          <div style="font-size:13px;color:var(--gray-600);line-height:1.6;">Insufficient signals. License spend too low, decision maker unclear, or no active pain point. Monitor for trigger events (renewal approaching, leadership change, PE acquisition). Do not invest active sales effort.</div>
+        </div>
+        <div style="background:var(--beige);border:1px solid var(--gray-200);border-radius:10px;padding:18px 20px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--orange);margin-bottom:8px;">Red Carpet Qualification Criteria</div>
+          <div style="font-size:13px;color:var(--gray-700);line-height:1.6;">Before extending a Red Carpet Assessment invitation, confirm: (1) annual license &gt; $50K, (2) 2+ applications or Sentry/HA enabled, (3) renewal within 9 months, and (4) CTO or CIO is in the conversation. The assessment is invite-only to protect both pipeline quality and delivery capacity.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ NEXT STEPS -->
+<section id="next-steps" class="bg-white">
+  <div class="container">
+    <div class="section-label">Immediate Actions</div>
+    <h2 class="section-title">Next Steps Before Market Launch</h2>
+    <p class="section-intro">
+      Five decisions and actions to take SHIFT from strategy to market. These are the minimum viable steps to close the first engagement.
+    </p>
+
+    <ul class="steps-list">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Confirm SHIFT name, tagline, and pricing ranges with Arnav and Mohit</h4>
+          <p>The offering name, positioning, and pricing tiers in this brief are ready for internal review. Arnav and Mohit should confirm alignment before any external materials are produced. Two specific decisions needed: (a) Is the Red Carpet Assessment at $5K the right price to maximise conversion? (b) Is the tagline "Stop renting your application. Own it." approved for external use?</p>
+          <div class="owner-pill">Owner: Manish + Arnav + Mohit</div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Target the Indian insurance market: segment first, not name first</h4>
+          <p>India's insurance sector has the highest OutSystems adoption in Asia-Pacific relative to market size. The growth penalty lands hardest here: premium book expansion drives AO escalation, per-user costs scale with digital distribution, and post-IPO EBITDA pressure makes recurring license costs board-level items. Identify accounts by segment profile and trigger signal before leading with a company name.</p>
+
+          <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy);margin:16px 0 8px;">Confirm OutSystems usage before outreach:</div>
+          <p style="font-size:13px;color:var(--gray-600);line-height:1.6;margin-bottom:16px;">Check: OutSystems partner/customer case study library, LinkedIn job postings ("OutSystems Developer" at target company), G2 review history, InsurTech India conference attendee lists. Only one segment below has a publicly confirmed case study. Treat the others as inferred until the discovery call confirms usage.</p>
+
+          <table style="margin-top:4px;font-size:12.5px;">
+            <thead><tr><th>Segment</th><th>AO Profile</th><th>Primary Trigger</th><th>Outreach Angle</th><th>How to Identify</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><strong>Life Insurer: growing distribution network</strong><br><span style="color:var(--gray-600);font-size:11px;">Mid-size life insurer. POS app, agent portal, policy management on OutSystems. 150 to 400 AOs. Premium book growing 15%+ annually.</span><br><span style="display:inline-block;margin-top:4px;background:#e8f4e8;color:#1a5c1a;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;">Confirmed OS users in this segment</span></td>
+                <td>AO count tied to agent network expansion. Each new distribution tier adds screens and workflows. Tier crossing likely every 12 to 18 months at current growth.</td>
+                <td>Annual agent network growth triggering AO tier step-ups. Each crossing adds $14K to $95K+ to annual license.</td>
+                <td>"Your distribution growth is repricing your platform every year. Here is what ownership of the same application looks like, and what it costs to exit before the next crossing."</td>
+                <td>OutSystems case study library (POS app pattern). LinkedIn: "OutSystems Developer" + insurer name. IRDAI annual report for distribution growth signal.</td>
+              </tr>
+              <tr>
+                <td><strong>General Insurer: large, listed, multi-line</strong><br><span style="color:var(--gray-600);font-size:11px;">Large private general insurer. Claims, motor, health, commercial lines. 400 to 800+ AOs. Listed company with annual EBITDA reporting.</span><br><span style="display:inline-block;margin-top:4px;background:#fff3e0;color:#7a3000;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;">Inferred: confirm at discovery</span></td>
+                <td>High AO count from multi-line operations. Sentry and HA almost certainly enabled at this scale. License spend likely $150K to $300K+/year.</td>
+                <td>Listed company EBITDA pressure. Annual IT cost review. License at this scale is a CFO line item, not just an IT budget decision.</td>
+                <td>"At your scale, the OutSystems license is a permanent recurring cost with no exit built in. One engagement eliminates it. The ROI is in your own annual report language."</td>
+                <td>IRDAI data on premium market share. LinkedIn: IT leadership job postings. BSE/NSE filing for technology cost disclosures. G2 reviews mentioning pricing.</td>
+              </tr>
+              <tr>
+                <td><strong>Health Insurer: post-IPO, fast growth</strong><br><span style="color:var(--gray-600);font-size:11px;">Standalone health insurer. Policy portal, claims, hospital network integration. 200 to 500 AOs. Rapid premium book expansion post-IPO.</span><br><span style="display:inline-block;margin-top:4px;background:#fff3e0;color:#7a3000;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;">Inferred: confirm at discovery</span></td>
+                <td>Health policy complexity (policy, claims, hospital network) drives high AO consumption. Premium growth means AO escalation is near-certain.</td>
+                <td>Post-IPO margin pressure. Fast premium growth = AO cliff crossing approaching. Next tier crossing = $94K+ infrastructure cascade.</td>
+                <td>"Your growth is about to trigger the most expensive part of the OutSystems pricing model. Before your next AO tier, here is what the exit math looks like."</td>
+                <td>IRDAI health insurance market data. LinkedIn CTO/CIO appointments (post-IPO leadership changes). Annual report tech cost section.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin-top:12px;font-size:13px;color:var(--gray-600);">Outreach channels: LinkedIn (CTO/CIO/CFO direct connection), FICCI Insurance Summit, NASSCOM events, and any existing Damco India relationships. Goal: one Red Carpet Assessment invitation accepted within 60 days.</p>
+          <div class="owner-pill">Owner: Sales Team</div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Prepare the anonymized internal case study for thought leadership</h4>
+          <p>Damco has completed an enterprise migration from OutSystems 11 to Flutter + .NET Core: this is the internal proof of methodology and the foundation for all thought leadership content. The case study should be written in anonymized form (sector: aviation, application type: learning management system, outcome: full migration in 8 weeks, $35K/year license eliminated, 70-80% AI-generated boilerplate). This becomes the anchor for the LinkedIn series and the white paper. No client name or identifying details. Publish as Damco practitioner experience.</p>
+          <div class="owner-pill">Owner: Manish + Arnav</div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Commission the 4 visual assets from the SHIFT Visual Framework document</h4>
+          <p>The designer brief is complete in SHIFT-visual-framework.md (03-Strategy folder). Four assets are needed: the component mapping diagram, the two-stage architecture diagram, the 5-phase flow, and the ROI comparison visual. These go into the CTO deck and the one-pager. Without these visuals, the first client meeting relies on this HTML document only, which is internal-facing. The designer can begin immediately from the brief.</p>
+          <div class="owner-pill">Owner: Marketing / Designer</div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h4>Build the Excel ROI calculator as a client-facing leave-behind</h4>
+          <p>This HTML page has an interactive ROI calculator for internal use. The first client meeting requires a leave-behind: a simple Excel file where the customer types their OutSystems license cost and the model calculates break-even, 3-year saving, and 5-year saving automatically. It should also model license escalation (10-20% annual increase) to show the compounding cost of staying. This is the single most effective sales tool for the CFO conversation.</p>
+          <div class="owner-pill">Owner: Manish</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ DOCUMENT READINESS -->
+<section id="readiness" class="bg-navy">
+  <div class="container">
+    <div class="section-label">Internal Only</div>
+    <h2 class="section-title">Document Readiness: Internal → External Launch</h2>
+    <p class="section-intro">
+      This section maps what is complete, what is draft, and what must be built before SHIFT can be taken to market.
+      It is a live checklist, not a sign-off document. Update it as each item is completed.
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+
+      <!-- Left: Status of this document + external brief gaps -->
+      <div>
+        <div style="background:rgba(255,255,255,0.07);border-radius:10px;padding:22px 24px;margin-bottom:20px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:14px;">This Internal Brief: Completion Status</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Strategic narrative and market analysis</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Growth Penalty and AO Cliff Effect analysis (verified pricing)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">SHIFT methodology (SCAN / HARVEST / IDEATE / FORGE / TRANSFER)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">AI Engine pipeline diagram</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Component Map (26 components, 9 categories)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Cost Reality ($242K vs $38K, fully-loaded, verified)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Four service tiers with milestone payment structure</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Red Carpet Assessment (invite-only entry product)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Interactive ROI calculator (live JS)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Delivery commitments (fixed price, IP transfer, SonarQube, hypercare)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Objection handler (6 objections, 6 responses)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Indian insurance market segment matrix (no company names)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Lead qualification scoring matrix</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">GTM: 3 channels, competitive position, Damco credentials</span></div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,148,8,0.12);border:1px solid rgba(255,148,8,0.3);border-radius:10px;padding:22px 24px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:14px;">Approvals Required Before External Launch</div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">SHIFT name and tagline: <strong style="color:#fff;">Arnav + Mohit</strong></span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">Red Carpet Assessment pricing ($5K): <strong style="color:#fff;">Arnav + Mohit</strong></span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">Private outreach strategy (Indian insurance market): <strong style="color:#fff;">Mohit</strong></span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">External brief content reviewed and signed off: <strong style="color:#fff;">Arnav + Mohit</strong></span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">Anonymized case study cleared for publication: <strong style="color:#fff;">Manish + Arnav</strong></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: External brief gaps + launch assets -->
+      <div>
+        <div style="background:rgba(255,255,255,0.07);border-radius:10px;padding:22px 24px;margin-bottom:20px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:6px;">External Brief (SHIFT-sales-brief.html)</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px;">Customer-facing version: separate file, no internal content</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;margin-bottom:16px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Structure built: internal sections removed, 14 sections, CTO/CFO gaps addressed</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Data migration approach section (CTO blocker): added</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Cutover and parallel-run strategy (CTO blocker): added</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Post-migration developer cost addressed (CFO objection): added</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">"Why Damco" / "The Team Behind SHIFT" credentials section: added</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">Red Carpet Assessment as primary CTA: added</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">No internal pricing, revenue projections, or competitor analysis visible</span></div>
+          </div>
+          <a href="SHIFT-sales-brief.html" target="_blank"
+             style="display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-size:13px;font-weight:700;padding:10px 20px;border-radius:7px;text-decoration:none;letter-spacing:0.3px;">
+            &#9654; Open External Brief (Review Mode)
+          </a>
+          <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:8px;">Opens in new tab. This is the customer-facing version. Verify it contains no internal information before sharing.</div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.07);border-radius:10px;padding:22px 24px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);margin-bottom:14px;">Launch Asset Checklist</div>
+          <div style="display:flex;flex-direction:column;gap:9px;font-size:13px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#4ade80;font-weight:800;flex-shrink:0;">&#10003;</span><span style="color:rgba(255,255,255,0.85);">External HTML brief (SHIFT-sales-brief.html): <strong style="color:#4ade80;">Complete</strong>, pending Arnav + Mohit sign-off</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">One-pager (A4, linkable from external brief)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">10-slide CTO deck (PowerPoint)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">3-email outreach sequence (warm / cold trigger / follow-up)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">Excel ROI calculator (client leave-behind)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">4 visual assets (from SHIFT-visual-framework.md, designer brief ready)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">White paper: "The True Cost of OutSystems and the Exit Strategy You Didn't Know Existed"</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">LinkedIn series (5 posts, first-person practitioner perspective)</span></div>
+            <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:var(--orange);font-weight:800;flex-shrink:0;margin-top:1px;">&#9723;</span><span style="color:rgba(255,255,255,0.85);">Anonymized case study (aviation sector, OS11 → Flutter + .NET Core)</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER -->
+<footer>
+  <div><strong>SHIFT by Damco</strong> &nbsp;/&nbsp; OutSystems to Pro Code Modernization &nbsp;/&nbsp; Internal Briefing Document</div>
+  <div style="margin-top:6px;">Prepared by Manish Gupta, VP Enterprise Apps &amp; Strategy &nbsp;|&nbsp; April 2026 &nbsp;|&nbsp; Confidential</div>
+  <div style="margin-top:4px;">Version 2.2 &nbsp;|&nbsp; Internal methodology validated</div>
+</footer>
+
+<!-- ============================================================ SCRIPTS -->
+<script>
+  // Mermaid initialization
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+      primaryColor: '#94122C',
+      primaryTextColor: '#ffffff',
+      primaryBorderColor: '#94122C',
+      lineColor: '#FF9408',
+      secondaryColor: '#FBEEDB',
+      tertiaryColor: '#1A3A5C'
+    },
+    flowchart: { curve: 'basis', htmlLabels: true }
+  });
+
+  // Format currency
+  function fmt(n) {
+    if (n < 0) return '-$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+
+  // ROI Calculator
+  function calcROI() {
+    const license = parseFloat(document.getElementById('licenseCost').value) || 0;
+    const appCount = parseInt(document.getElementById('appCount').value) || 1;
+
+    const placeholder = document.getElementById('roiPlaceholder');
+    const results = document.getElementById('roiResults');
+
+    if (license < 5000) {
+      placeholder.style.display = 'block';
+      results.classList.remove('show');
+      return;
+    }
+
+    // Investment = license * multiplier, floored at tier minimum.
+    // No upper cap: larger/more complex apps cost proportionally more.
+    let tier, tierRange, investment;
+    if (appCount === 1) {
+      tier = 'SHIFT Starter';
+      tierRange = 'Typical range: $25K - $50K';
+      investment = Math.max(25000, license * 1.2);
+    } else if (appCount <= 3) {
+      tier = 'SHIFT Standard';
+      tierRange = 'Typical range: $75K - $150K';
+      investment = Math.max(75000, license * 1.5);
+    } else if (appCount <= 5) {
+      tier = 'SHIFT Enterprise';
+      tierRange = 'Typical range: $200K - $400K';
+      investment = Math.max(200000, license * 2.0);
+    } else {
+      tier = 'SHIFT Portfolio';
+      tierRange = 'Phased program: $400K+';
+      investment = Math.max(400000, license * 3.0);
+    }
+
+    const breakEven = Math.ceil((investment / license) * 12);
+    const saving3yr = (license * 3) - investment;
+    const saving5yr = (license * 5) - investment;
+    const saving10yr = license * 10;
+
+    // Populate results
+    document.getElementById('roiTierBadge').textContent = tier;
+    document.getElementById('roiInvestmentRange').textContent =
+      'Estimated investment: approx. ' + fmt(investment) + '  |  ' + tierRange + '  |  Scope confirmed after Application Inventory';
+    document.getElementById('roiAnnualSaving').textContent = fmt(license) + '/yr';
+    document.getElementById('roiBreakEven').textContent = breakEven + ' months';
+    document.getElementById('roiInvestment').textContent = fmt(investment);
+    document.getElementById('roi3yr').textContent = saving3yr >= 0 ? fmt(saving3yr) : 'Investment phase';
+    document.getElementById('roi5yr').textContent = fmt(saving5yr);
+    document.getElementById('roi10yr').textContent = fmt(saving10yr);
+
+    placeholder.style.display = 'none';
+    results.classList.add('show');
+  }
+
+  // Scroll spy
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
