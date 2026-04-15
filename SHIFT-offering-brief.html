@@ -378,6 +378,113 @@
 </head>
 <body>
 
+<!-- ============================================================ PASSWORD GATE -->
+<style>
+  #pg-overlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: #0f1f35;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Inter', sans-serif;
+  }
+  #pg-card {
+    background: #1A3A5C;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 52px 48px 44px;
+    width: 100%; max-width: 420px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+  #pg-logo {
+    font-size: 28px; font-weight: 900; letter-spacing: -0.5px;
+    color: #fff; margin-bottom: 4px;
+  }
+  #pg-logo span { color: #FF9408; }
+  #pg-sub {
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.45);
+    margin-bottom: 36px;
+  }
+  #pg-label {
+    font-size: 13px; color: rgba(255,255,255,0.65);
+    margin-bottom: 14px; line-height: 1.6;
+  }
+  #pg-input {
+    width: 100%; box-sizing: border-box;
+    padding: 14px 18px; border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.07);
+    color: #fff; font-size: 16px; letter-spacing: 1px;
+    outline: none; margin-bottom: 14px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+  }
+  #pg-input:focus { border-color: #FF9408; }
+  #pg-btn {
+    width: 100%; padding: 14px; border-radius: 8px;
+    background: #94122C; color: #fff;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+    border: none; cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+  }
+  #pg-btn:hover { background: #b01535; }
+  #pg-error {
+    display: none; margin-top: 14px;
+    font-size: 13px; color: #f87171;
+    font-weight: 600;
+  }
+  #pg-footer {
+    margin-top: 28px; font-size: 11px;
+    color: rgba(255,255,255,0.25); letter-spacing: 0.5px;
+  }
+</style>
+<div id="pg-overlay">
+  <div id="pg-card">
+    <div id="pg-logo">SHIFT <span>|</span> Damco</div>
+    <div id="pg-sub">Confidential Internal Brief</div>
+    <div id="pg-label">This document is restricted to authorised reviewers.<br>Enter the access passphrase to continue.</div>
+    <form id="pg-form" autocomplete="off">
+      <input id="pg-input" type="password" placeholder="Enter passphrase" autocomplete="new-password" />
+      <button id="pg-btn" type="submit">Access Document</button>
+    </form>
+    <div id="pg-error">Incorrect passphrase. Please try again.</div>
+    <div id="pg-footer">SHIFT by Damco &mdash; OutSystems to Pro Code Modernisation</div>
+  </div>
+</div>
+<script>
+  (function () {
+    var HASH = 'b1f074d77232e24e75b729ab13ae6071e23f8aa4686158d39565cfd2381ef4bb';
+    var KEY  = 'shift_auth_v1';
+    var overlay = document.getElementById('pg-overlay');
+
+    if (sessionStorage.getItem(KEY) === '1') {
+      overlay.style.display = 'none';
+    } else {
+      document.body.style.overflow = 'hidden';
+    }
+
+    document.getElementById('pg-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var input = document.getElementById('pg-input').value;
+      var encoded = new TextEncoder().encode(input);
+      var hashBuffer = await crypto.subtle.digest('SHA-256', encoded);
+      var hashHex = Array.from(new Uint8Array(hashBuffer))
+        .map(function (b) { return b.toString(16).padStart(2, '0'); })
+        .join('');
+      if (hashHex === HASH) {
+        sessionStorage.setItem(KEY, '1');
+        overlay.style.display = 'none';
+        document.body.style.overflow = '';
+      } else {
+        document.getElementById('pg-error').style.display = 'block';
+        document.getElementById('pg-input').value = '';
+        document.getElementById('pg-input').focus();
+      }
+    });
+  })();
+</script>
+
 <!-- ============================================================ NAVIGATION -->
 <nav id="navbar">
   <a href="#hero" class="nav-brand">SHIFT <span>|</span> Damco</a>
